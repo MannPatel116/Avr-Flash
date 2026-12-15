@@ -1,0 +1,7 @@
+# local helpers
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db
+# the Windows files go to a GitHub Release, not into the repository
+*.exe
