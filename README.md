@@ -2,9 +2,9 @@
 
 ![AVR-Flash website on a PC and a phone](preview.png)
 
-Static website for the AVR-Flash wireless AVR programmer: product page, app downloads (Windows, Android,
-browser version) and the user manual. No framework and no build tools – it is ready for
-**Vercel** (or any static host). The programmer firmware is not published on the website.
+Static website for the AVR-Flash wireless AVR programmer: product page, app downloads (Windows and
+Android) and the user manual. No framework and no build tools – it is ready for **Vercel** (or any
+static host). The programmer firmware is not published on the website.
 
 | Path | Content |
 |---|---|
@@ -14,7 +14,7 @@ browser version) and the user manual. No framework and no build tools – it is 
 | `public/assets/` | CSS, JavaScript, pictures and icons |
 | `public/assets/js/release.js` | Versions, sizes and SHA-256 of the downloads (written by `scripts/update-release.mjs`) |
 | `public/assets/js/config.js` | Settings: GitHub repository and release of the Windows files |
-| `public/downloads/` | Android app, browser version, `SHA256SUMS.txt` |
+| `public/downloads/` | Android app, `SHA256SUMS.txt` |
 | `scripts/write-repo.mjs` | Vercel build step: finds the GitHub repository for the Windows download links |
 | `scripts/update-release.mjs` | Copies the app files of a new release from the project's `firmware_bin` folder and updates `release.js` |
 | `vercel.json` | Vercel settings (output folder `public`, `/manual`, download headers, caching) |
@@ -35,6 +35,10 @@ allows in a repository, so they cannot be part of the website files. They are at
    only download release files from a public repository.
 
 ### 2. Attach the Windows files as a GitHub Release
+
+The `.exe` files can **not** be committed or pushed: `git push` refuses files over 100 MB and the
+"Add file → Upload files" page of a repository refuses files over 25 MB (`.gitignore` keeps them out).
+A release accepts files up to 2 GB:
 
 1. On github.com open the repository → **Releases** → **Draft a new release**.
 2. *Choose a tag*: type `v1.3.2` → *Create new tag*. Title: `AVR-Flash 1.3.2`.
@@ -68,8 +72,8 @@ setting is used when the website is hosted somewhere else.
    ```
    node scripts/update-release.mjs
    ```
-   It copies the APK and the browser version into `public/downloads/`, and writes the new versions,
-   sizes and SHA-256 checksums into `public/assets/js/release.js` and
+   It copies the APK into `public/downloads/`, and writes the new versions, sizes and SHA-256
+   checksums into `public/assets/js/release.js` and
    `public/downloads/SHA256SUMS.txt`. The pages show the new version numbers by themselves.
 3. Commit and push with GitHub Desktop.
 4. Create a new GitHub Release (e.g. tag `v1.3.3`) with the two new Windows `.exe` files.
@@ -87,8 +91,6 @@ Then open <http://localhost:8080>. The Windows buttons only work once the GitHub
 ## Notes
 
 * Light and dark design follow the visitor's system setting; the page works on phones, tablets and PCs.
-* The download section highlights the right app for the visitor's device (Windows, Android, other).
-* The browser version (`AVR-Flash.html`) is sent as a download: it has to be opened from the disk, because
-  browsers block the connection to the programmer (`ws://`) from https pages.
+* The download section highlights the right app for the visitor's device (Windows or Android).
 * Pictures are WebP. The app screenshots were made from the real app (version 1.3.2) with a simulated
   ATmega328P.

@@ -1,6 +1,6 @@
 // Prepares the downloads of the website for a new release:
-//   * copies the Android app and the browser version of the app from the project's firmware_bin
-//     folder into public/downloads/ (the programmer firmware is not published on the website)
+//   * copies the Android app from the project's firmware_bin folder into public/downloads/
+//     (the programmer firmware and the browser version are not published on the website)
 //   * writes public/assets/js/release.js (versions, file sizes, SHA-256) and
 //     public/downloads/SHA256SUMS.txt
 // The two Windows files (over 100 MB each) are NOT copied - attach them to a GitHub Release
@@ -70,14 +70,6 @@ for (const [key, [name, path]] of Object.entries(FILES)) {
   }
   files[key] = { name, path, bytes: statSync(src).size, sha256: sha256(src) };
   sums.push(`${files[key].sha256}  ${name}`);
-}
-
-// browser version of the app: the single-file app (works from the disk in Chrome / Edge)
-const browserSrc = join(PROJECT, 'app', 'index.html');
-if (existsSync(browserSrc)) {
-  copyFileSync(browserSrc, join(PUBLIC, 'downloads', 'AVR-Flash.html'));
-  files.browser = { name: 'AVR-Flash.html', path: 'downloads/AVR-Flash.html', bytes: statSync(browserSrc).size, sha256: sha256(browserSrc) };
-  sums.push(`${files.browser.sha256}  AVR-Flash.html`);
 }
 
 const release = { appVersion, firmwareVersion, date: new Date().toISOString().slice(0, 10), files };

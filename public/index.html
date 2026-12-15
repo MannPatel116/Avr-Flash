@@ -82,7 +82,7 @@
         <h1>Program AVR chips <span class="grad-text">over WiFi.</span></h1>
         <p class="lead">AVR-Flash is a wireless ISP programmer with a free app for Windows and Android. Burn bootloaders, write flash and EEPROM, set fuses and lock bits &ndash; from your PC or phone, without a USBasp, drivers or a cable to the computer.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" id="heroPrimary" data-dl="windowsSetup" href="#download">
+          <a class="btn btn-primary btn-lg" id="heroPrimary" data-dl="windowsSetup" href="https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Setup-1.3.2.exe">
             <svg class="ic fill"><use href="#i-windows"/></svg>
             <span class="btn-txt"><span class="btn-label">Download for Windows</span><small class="btn-sub">Installer &middot; <span data-size="windowsSetup">116 MB</span> &middot; Windows 10 / 11</small></span>
           </a>
@@ -273,8 +273,8 @@
         <article class="card dl-card" data-os-card="windows">
           <div class="dl-head"><div class="f-ic"><svg class="ic fill"><use href="#i-windows"/></svg></div><div><h3>Windows</h3><p>Windows 10 / 11 &middot; 64-bit</p></div></div>
           <div class="dl-actions">
-            <a class="btn btn-primary" data-dl="windowsSetup" href="#download"><svg class="ic"><use href="#i-download"/></svg>Installer <span class="size" data-size="windowsSetup">116 MB</span></a>
-            <a class="btn" data-dl="windowsPortable" href="#download"><svg class="ic"><use href="#i-download"/></svg>Portable &ndash; no installation <span class="size" data-size="windowsPortable">105 MB</span></a>
+            <a class="btn btn-primary" data-dl="windowsSetup" href="https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Setup-1.3.2.exe"><svg class="ic"><use href="#i-download"/></svg>Installer <span class="size" data-size="windowsSetup">116 MB</span></a>
+            <a class="btn" data-dl="windowsPortable" href="https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Portable-1.3.2.exe"><svg class="ic"><use href="#i-download"/></svg>Portable &ndash; no installation <span class="size" data-size="windowsPortable">105 MB</span></a>
           </div>
           <ul class="dl-notes">
             <li><svg class="ic"><use href="#i-check"/></svg>Installs for your user &ndash; no administrator rights needed.</li>
@@ -295,18 +295,6 @@
             <li><svg class="ic"><use href="#i-check"/></svg>No Bluetooth or location permission &ndash; WiFi only.</li>
           </ul>
           <details><summary>SHA-256 checksum</summary><div class="hash-row"><span>AVR-Flash.apk</span><div class="hash"><code data-sha="android">&hellip;</code><button class="copy" type="button">Copy</button></div></div></details>
-        </article>
-        <article class="card dl-card" data-os-card="browser">
-          <div class="dl-head"><div class="f-ic c"><svg class="ic"><use href="#i-globe"/></svg></div><div><h3>Other systems</h3><p>macOS &middot; Linux &middot; ChromeOS</p></div></div>
-          <div class="dl-actions">
-            <a class="btn btn-primary" data-dl="browser" href="downloads/AVR-Flash.html" download><svg class="ic"><use href="#i-download"/></svg>Browser version (.html) <span class="size" data-size="browser">206 KB</span></a>
-          </div>
-          <ul class="dl-notes">
-            <li><svg class="ic"><use href="#i-check"/></svg>Save the file, then open it in <b>Chrome</b> or <b>Edge</b> &ndash; works offline.</li>
-            <li><svg class="ic"><use href="#i-info"/></svg>Open it from your disk: browsers block the programmer connection from https web pages.</li>
-            <li><svg class="ic"><use href="#i-info"/></svg>No network search &ndash; type the programmer&rsquo;s address.</li>
-          </ul>
-          <details><summary>SHA-256 checksum</summary><div class="hash-row"><span>AVR-Flash.html</span><div class="hash"><code data-sha="browser">&hellip;</code><button class="copy" type="button">Copy</button></div></div></details>
         </article>
       </div>
     </div>
@@ -362,7 +350,7 @@
             <tr><td>Power</td><td>USB-C, 5 V</td></tr>
             <tr><td>Indicators &amp; controls</td><td>Status LED (WiFi, busy), result LED (green / red), START button</td></tr>
             <tr><td>Wireless</td><td>WiFi 2.4 GHz: own network <code>AVR-Flash-XXXX</code> or your router; network search and <code>avr-flash.local</code></td></tr>
-            <tr><td>Apps</td><td>Windows 10 / 11 (64-bit), Android 6.0+, browser version for Chrome / Edge</td></tr>
+            <tr><td>Apps</td><td>Windows 10 / 11 (64-bit), Android 6.0+</td></tr>
             <tr><td>Speed</td><td>32 KB write + verify in about 3 s at 2 MHz (about 20 s at 125 kHz)</td></tr>
           </tbody>
         </table>
@@ -385,7 +373,7 @@
         <details><summary>I set the wrong clock fuse. Is the chip lost?</summary><div><p>Usually not: switch on the <b>rescue clock</b>, connect XTAL to the chip&rsquo;s XTAL1 pin, read and correct the fuses. Only RSTDISBL or DWEN need a high-voltage programmer &ndash; that is why the app asks you to type YES before writing them.</p></div></details>
         <details><summary>Windows says &ldquo;Windows protected your PC&rdquo;.</summary><div><p>The program is not code-signed. Click <b>More info</b> and then <b>Run anyway</b>. You can compare the SHA-256 checksum of the file with the one shown on this page.</p></div></details>
         <details><summary>Android does not want to install the APK.</summary><div><p>Allow &ldquo;Install unknown apps&rdquo; for the app you opened the file with (browser or file manager). If Play Protect shows a note, choose <b>Install anyway</b>.</p></div></details>
-        <details><summary>Is there an app for iPhone or Mac?</summary><div><p>Not yet. On a Mac (and on Linux or ChromeOS) use the browser version in Chrome or Edge.</p></div></details>
+        <details><summary>Is there an app for iPhone or Mac?</summary><div><p>Not yet &ndash; the apps are for Windows 10 / 11 and Android 6.0 or newer.</p></div></details>
         <details><summary>Can several phones or PCs connect at the same time?</summary><div><p>One app is connected at a time. Another app can take over; a job that is already running continues on the programmer.</p></div></details>
         <details><summary>How do I update the programmer?</summary><div><p>The programmer comes with the firmware installed, so normally there is nothing to do. If you get a firmware update file for it, follow <a href="manual.html#firmware">Firmware update</a> in the manual &ndash; your files and settings are kept.</p></div></details>
       </div>

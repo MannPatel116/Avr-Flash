@@ -77,7 +77,7 @@
         : /Mac OS X|Macintosh/i.test(ua) ? 'mac'
           : /Linux|CrOS/i.test(ua) ? 'linux' : 'other';
   document.documentElement.dataset.os = os;
-  const card = os === 'android' ? 'android' : os === 'windows' ? 'windows' : (os === 'mac' || os === 'linux') ? 'browser' : '';
+  const card = os === 'android' ? 'android' : os === 'windows' ? 'windows' : '';
   const rec = card && document.querySelector(`[data-os-card="${card}"]`);
   if (rec) {
     rec.classList.add('recommended');
@@ -99,14 +99,14 @@
     if (heroSecondary) {
       heroSecondary.href = '#download';
       heroSecondary.querySelector('use').setAttribute('href', '#i-windows');
-      heroSecondary.querySelector('.btn-label').textContent = 'Windows & other systems';
-      heroSecondary.querySelector('.btn-sub').textContent = 'PC app · browser version';
+      heroSecondary.querySelector('.btn-label').textContent = 'Get it for Windows';
+      heroSecondary.querySelector('.btn-sub').textContent = 'PC app · Windows 10 / 11';
     }
   } else if (hero && os !== 'windows' && os !== 'other') {
     hero.href = '#download';
     hero.removeAttribute('download');
     hero.querySelector('.btn-label').textContent = 'Get the app';
-    hero.querySelector('.btn-sub').textContent = 'Windows · Android · browser version';
+    hero.querySelector('.btn-sub').textContent = 'Windows · Android';
   }
 
   // ------------------------------------------------------------ header and mobile navigation

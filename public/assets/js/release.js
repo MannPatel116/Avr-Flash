@@ -21,12 +21,6 @@ window.AVRFLASH_RELEASE = {
       "path": "downloads/AVR-Flash.apk",
       "bytes": 152745,
       "sha256": "faa66318a297cfb6d9ad316e0ee26f2a53b272b55f4c1adf7b4acb9a37f673a5"
-    },
-    "browser": {
-      "name": "AVR-Flash.html",
-      "path": "downloads/AVR-Flash.html",
-      "bytes": 211107,
-      "sha256": "c4c1d1a2599e9f87c7cca5e8cbd964185b084a31fcd65ceb16708c0036f46e93"
     }
   }
 };
