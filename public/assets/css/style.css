@@ -218,8 +218,11 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .hero-visual .float-card { left: 34%; bottom: 7%; }
 
 @media (max-width: 980px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-visual { max-width: 640px; width: 100%; margin: 8px auto 0; }
+  /* minmax(0, 1fr) + min-width:0: the picture (aspect-ratio + min-height) can no longer push the
+     column wider than the screen - on a 360 px phone that cut the hero text off at the right */
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid > * { min-width: 0; }
+  .hero-visual { max-width: 640px; width: 100%; min-height: 0; margin: 8px auto 0; }
 }
 @media (max-width: 520px) {
   .hero-visual .float-card { display: none; }
@@ -420,7 +423,8 @@ td b { color: var(--text); }
 .toc-mobile summary { padding: 12px 16px; cursor: pointer; font-weight: 700; }
 .toc-mobile .toc { position: static; max-height: none; padding: 0 10px 12px; }
 @media (max-width: 980px) {
-  .doc-layout { grid-template-columns: 1fr; gap: 0; padding-top: 26px; }
+  .doc-layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 26px; }
+  .doc-layout > * { min-width: 0; }
   .doc-layout > .toc { display: none; }
   .toc-mobile { display: block; }
 }
@@ -464,6 +468,88 @@ td b { color: var(--text); }
 /* ---------------------------------------------------------------- 404 */
 .nf { min-height: calc(100vh - var(--header-h)); display: grid; place-items: center; text-align: center; padding: 60px 0; }
 .nf b { font-size: clamp(4rem, 14vw, 8rem); line-height: 1; font-weight: 900; }
+
+/* ---------------------------------------------------------------- phones */
+.swipe-hint { display: none; }
+.cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.dl-grid > .recommended { order: -1; }   /* the visitor's own system first */
+.dl-actions .btn .size { white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .container { width: min(1180px, 100% - 32px); }
+  .section { padding: 56px 0; }
+  .section-head { margin-bottom: 28px; }
+  .section-head p { font-size: 1rem; }
+  h2 { font-size: 1.65rem; }
+  .eyebrow { margin-bottom: 8px; font-size: .74rem; }
+  .card { padding: 20px; }
+  .grid { gap: 12px; }
+
+  /* hero: text first, then the Android app and the programmer at a readable size */
+  .hero { padding: 24px 0 40px; }
+  .hero h1 { font-size: clamp(2rem, 9.6vw, 2.5rem); margin: 14px 0 12px; }
+  .hero .lead { font-size: 1rem; margin-bottom: 22px; }
+  .pill { font-size: .78rem; }
+  .hero-actions { gap: 10px; margin-bottom: 18px; }
+  .hero-actions .btn { width: 100%; }
+  .hero-points { gap: 8px 16px; font-size: .88rem; }
+  .hero-points li:last-child { flex-basis: 100%; }
+  .hero-visual { aspect-ratio: auto; display: flex; justify-content: center; align-items: flex-end; gap: 6%; margin-top: 6px; }
+  .hero-visual .window, .hero-visual .float-card { display: none; }
+  .hero-visual .phone { position: relative; left: auto; bottom: auto; width: 54%; }
+  .hero-visual .board { position: relative; right: auto; bottom: auto; width: 33%; }
+
+  /* stats */
+  .stat { padding: 16px 10px; }
+  .stat b { font-size: 1.35rem; }
+  .stat span { display: block; font-size: .82rem; line-height: 1.35; }
+
+  /* features: icon beside the text, half the height */
+  .feature { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding: 18px; }
+  .feature .f-ic { grid-row: span 2; width: 44px; height: 44px; margin: 0; }
+  .feature h3 { margin: 1px 0 4px; font-size: 1.05rem; }
+  .feature p { font-size: .92rem; }
+
+  /* app screens: one large phone, the next one peeks in */
+  .phones { gap: 16px; }
+  .phones figure { width: min(62vw, 240px); }
+  .swipe-hint { display: block; margin: 0; text-align: center; font-size: .85rem; color: var(--muted); }
+
+  /* tables: rows become stacked blocks instead of narrow columns */
+  th, td { padding: 10px 12px; }
+  table { font-size: .9rem; }
+  .pin-table thead, .chips-table thead, .stack-sm thead { display: none; }
+  .pin-table, .pin-table tbody, .chips-table, .chips-table tbody, .spec-table, .spec-table tbody, .stack-sm, .stack-sm tbody { display: block; }
+  .pin-table tr { display: grid; grid-template-columns: 62px minmax(0, 1fr); column-gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .pin-table td { padding: 0; border: 0; }
+  .pin-table td:first-child { grid-row: span 2; padding-top: 1px; }
+  .pin-table td:nth-child(2) { font-weight: 650; color: var(--text); }
+  .pin-table td:nth-child(3) { color: var(--muted); font-size: .86rem; }
+  .pin-table td:nth-child(3)::before { content: "\2192\00a0"; }
+  .chips-table tr, .spec-table tr, .stack-sm tr { display: block; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .chips-table td, .spec-table td, .stack-sm td { display: block; width: auto !important; padding: 0; border: 0; white-space: normal !important; }
+  .chips-table td:first-child, .stack-sm td:first-child { margin-bottom: 3px; font-weight: 700; color: var(--text); }
+  .spec-table td:first-child { margin-bottom: 2px; font-size: .74rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .pin-table tr:last-child, .chips-table tr:last-child, .spec-table tr:last-child, .stack-sm tr:last-child { border-bottom: 0; }
+
+  /* downloads */
+  .dl-actions .btn { padding-inline: 14px; }
+
+  /* FAQ and the closing call to action */
+  .faq details { padding: 0 16px; }
+  .faq summary { padding: 15px 0; }
+  .cta-band { padding: 30px 22px; }
+  .cta-band h2 { font-size: 1.55rem; }
+  .cta-actions .btn { flex: 1 1 100%; }
+
+  /* manual */
+  .doc-hero { padding: 32px 0 22px; }
+  .doc code { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  th, td { padding: 9px 8px; }
+  .doc table { font-size: .86rem; }
+}
 
 /* ---------------------------------------------------------------- print (the manual as PDF) */
 @media print {

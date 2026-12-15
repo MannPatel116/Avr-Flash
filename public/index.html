@@ -188,6 +188,7 @@
           <figure><div class="phone"><img src="assets/img/app-phone-fuses.webp" width="600" height="1298" alt="Fuse editor" loading="lazy"></div><figcaption>Fuses &amp; lock bits</figcaption></figure>
           <figure><div class="phone"><img src="assets/img/app-phone-burn-dark.webp" width="600" height="1298" alt="Burn bootloader page in the dark theme" loading="lazy"></div><figcaption>Bootloader (dark theme)</figcaption></figure>
         </div>
+        <p class="swipe-hint">Swipe for more screens &rarr;</p>
       </div>
       <div id="panelPc" role="tabpanel" aria-labelledby="tabPc" hidden>
         <figure class="desk" style="margin:0 auto">
@@ -215,7 +216,7 @@
         <h2>The programmer</h2>
         <p class="muted" style="font-size:1.08rem">A compact board with a 10-pin programming header, a result LED and a START button. Powered from USB&#8209;C.</p>
         <div class="table-wrap">
-          <table>
+          <table class="pin-table">
             <thead><tr><th>Pin</th><th>Function</th><th>Connect to the AVR</th></tr></thead>
             <tbody>
               <tr><td><span class="hp" style="background:#e5484d">+5V</span></td><td>5 V from USB</td><td>Only for a 5 V chip behind a level shifter</td></tr>
@@ -385,7 +386,7 @@
     <div class="container">
       <div class="cta-band">
         <div><h2>Ready to burn your first bootloader?</h2><p>Download the app, connect the programmer and press Detect.</p></div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div class="cta-actions">
           <a class="btn btn-lg btn-light" href="#download"><svg class="ic"><use href="#i-download"/></svg>Download</a>
           <a class="btn btn-lg btn-outline-light" href="manual.html"><svg class="ic"><use href="#i-book"/></svg>User manual</a>
         </div>

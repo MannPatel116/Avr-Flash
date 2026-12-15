@@ -121,7 +121,7 @@
 <h2><span class="num">3.</span>The programmer</h2>
 <p>The programmer has a 10-pin header for the target, a result LED, a START button and a USB-C socket for power. The app shows the same picture under <span class="ui">Settings &rsaquo; Wiring</span>.</p>
 <figure class="pinout-fig" style="max-width:400px"><svg viewBox="0 0 860 1590" role="img" aria-labelledby="pinoutTitle" xmlns="http://www.w3.org/2000/svg"><title id="pinoutTitle">AVR-Flash programmer with its 10-pin header: +5V, GND, +3V3, RTS, CLK, MISO, MOSI, TX, RX, XTAL</title><image href="assets/img/board.webp" x="0" y="0" width="860" height="1412"/><g font-size="28" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central" letter-spacing="1"><rect x="207.2" y="1420" width="42" height="160" rx="21" fill="#e5484d"/><text x="228.2" y="1500" transform="rotate(-90 228.2 1500)">+5V</text><rect x="259.9" y="1420" width="42" height="160" rx="21" fill="#5b6474"/><text x="280.9" y="1500" transform="rotate(-90 280.9 1500)">GND</text><rect x="312.5" y="1420" width="42" height="160" rx="21" fill="#ee8a00"/><text x="333.5" y="1500" transform="rotate(-90 333.5 1500)">+3V3</text><rect x="365.2" y="1420" width="42" height="160" rx="21" fill="#9b59f6"/><text x="386.2" y="1500" transform="rotate(-90 386.2 1500)">RTS</text><rect x="417.9" y="1420" width="42" height="160" rx="21" fill="#2f7ff5"/><text x="438.9" y="1500" transform="rotate(-90 438.9 1500)">CLK</text><rect x="470.6" y="1420" width="42" height="160" rx="21" fill="#12a594"/><text x="491.6" y="1500" transform="rotate(-90 491.6 1500)">MISO</text><rect x="523.3" y="1420" width="42" height="160" rx="21" fill="#5aae16"/><text x="544.3" y="1500" transform="rotate(-90 544.3 1500)">MOSI</text><rect x="576.0" y="1420" width="42" height="160" rx="21" fill="#d49b00"/><text x="597.0" y="1500" transform="rotate(-90 597.0 1500)">TX</text><rect x="628.6" y="1420" width="42" height="160" rx="21" fill="#e0457b"/><text x="649.6" y="1500" transform="rotate(-90 649.6 1500)">RX</text><rect x="681.3" y="1420" width="42" height="160" rx="21" fill="#0ea5c6"/><text x="702.3" y="1500" transform="rotate(-90 702.3 1500)">XTAL</text></g></svg></figure>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table class="pin-table">
   <thead><tr><th>Pin</th><th>Function</th><th>Connect to the AVR</th></tr></thead>
   <tbody>
     <tr><td><span class="hp" style="background:#e5484d">+5V</span></td><td>5 V from USB</td><td>Only to supply a 5 V chip behind a level shifter</td></tr>
@@ -408,7 +408,7 @@
 
 <section id="troubleshooting">
 <h2><span class="num">17.</span>Troubleshooting</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table class="stack-sm">
   <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
   <tbody>
     <tr><td><b>The app does not find the programmer</b></td><td>The PC / phone must be in the same WiFi. In the programmer&rsquo;s own WiFi the address is <code>192.168.4.1</code>. On Android stay connected even if it says &ldquo;no internet&rdquo;. On Windows allow AVR-Flash in the firewall for private networks. You can always type the IP address shown by your router, or <code>avr-flash.local</code>.</td></tr>
