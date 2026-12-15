@@ -1,13 +1,13 @@
 // Prepares the downloads of the website for a new release:
-//   * copies the Android app, the browser version of the app and the firmware images from the
-//     project's firmware_bin folder into public/downloads/
+//   * copies the Android app and the browser version of the app from the project's firmware_bin
+//     folder into public/downloads/ (the programmer firmware is not published on the website)
 //   * writes public/assets/js/release.js (versions, file sizes, SHA-256) and
 //     public/downloads/SHA256SUMS.txt
 // The two Windows files (over 100 MB each) are NOT copied - attach them to a GitHub Release
 // (see README.md). Their sizes and checksums are still read from firmware_bin.
 //
 // Usage (in this folder):  node scripts/update-release.mjs [path to firmware_bin]
-// Default path: ../firmware_bin (this folder lives inside the AVR-Flash project).
+// Default: the first firmware_bin folder found above this folder (it lives inside the AVR-Flash project).
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -15,7 +15,13 @@ import { fileURLToPath } from 'node:url';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = join(SITE, 'public');
-const BIN = resolve(process.argv[2] || join(SITE, '..', 'firmware_bin'));
+const findBin = () => {
+  for (let dir = resolve(SITE, '..'); ; dir = dirname(dir)) {
+    if (existsSync(join(dir, 'firmware_bin'))) return join(dir, 'firmware_bin');
+    if (dirname(dir) === dir) return join(SITE, '..', 'firmware_bin');
+  }
+};
+const BIN = resolve(process.argv[2] || findBin());
 const PROJECT = resolve(BIN, '..');
 
 if (!existsSync(BIN)) {
@@ -51,11 +57,6 @@ const FILES = {
   windowsSetup: [setup, null],
   windowsPortable: [portable, null],
   android: ['AVR-Flash.apk', 'downloads/AVR-Flash.apk'],
-  fwEsp8266: ['AVR-Flash_ESP8266_NodeMCU_0x0.bin', 'downloads/firmware/AVR-Flash_ESP8266_NodeMCU_0x0.bin'],
-  fwEsp32App: ['AVR-Flash_WiFi_merged_0x0.bin', 'downloads/firmware/AVR-Flash_WiFi_merged_0x0.bin'],
-  fwEsp32AppUpdate: ['AVR-Flash_WiFi_app_0x10000.bin', 'downloads/firmware/AVR-Flash_WiFi_app_0x10000.bin'],
-  fwEsp32Web: ['ESP32_AVR_Programmer_merged_0x0.bin', 'downloads/firmware/ESP32_AVR_Programmer_merged_0x0.bin'],
-  fwEsp32WebUpdate: ['ESP32_AVR_Programmer_app_0x10000.bin', 'downloads/firmware/ESP32_AVR_Programmer_app_0x10000.bin'],
 };
 
 const files = {};

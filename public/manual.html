@@ -387,10 +387,10 @@
 
 <section id="firmware">
 <h2><span class="num">16.</span>Firmware update</h2>
-<p>The programmer comes with the firmware installed. When a new firmware is published in the <a href="index.html#download">download section</a>, update it like this. Your files, WiFi and START button settings are kept.</p>
+<p>The programmer comes with the firmware installed. If you get a firmware update file (<code>.bin</code>) for it, install it like this. Your files, WiFi and START button settings are kept.</p>
 <h3>With the Flash Download Tool or esptool</h3>
 <ol class="steps-list">
-  <li>Download <code data-file="fwEsp8266">AVR-Flash_ESP8266_NodeMCU_0x0.bin</code>. Disconnect the target chip.</li>
+  <li>Disconnect the target chip.</li>
   <li>Connect the programmer to the PC with a USB data cable. Windows 10/11 normally installs the USB-serial driver by itself; otherwise install the CH340 or CP210x driver for the USB chip of your board.</li>
   <li>Flash the file at address <b>0x0</b>, for example with the Espressif <i>Flash Download Tool</i> (ESP8266 mode, file at 0x0, your COM port) or with esptool:<br><code>esptool.py --chip esp8266 --port COM5 write_flash 0x0 AVR-Flash_ESP8266_NodeMCU_0x0.bin</code></li>
   <li>The LEDs flicker while the firmware is written &ndash; that is normal. Afterwards the app shows the new version under <span class="ui">Settings &rsaquo; System</span>.</li>
@@ -407,11 +407,6 @@
     <tr><td>Everything else</td><td>default</td></tr>
   </tbody>
 </table></div>
-<h3>DIY version with an ESP32 DevKit</h3>
-<ul>
-  <li><b>New ESP32:</b> flash the complete image (<code>&hellip;_merged_0x0.bin</code>) at <b>0x0</b>.</li>
-  <li><b>Update:</b> flash <code>AVR-Flash_WiFi_app_0x10000.bin</code> at <b>0x10000</b> &ndash; this keeps the WiFi and START button settings (the complete image resets them; files are kept either way).</li>
-</ul>
 </section>
 
 <section id="troubleshooting">

@@ -329,7 +329,7 @@ td b { color: var(--text); }
 /* ---------------------------------------------------------------- downloads */
 .dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
 @media (max-width: 1020px) { .dl-grid { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; } }
-.dl-grid > *, .release-box > * { min-width: 0; }
+.dl-grid > * { min-width: 0; }
 .dl-card { display: flex; flex-direction: column; gap: 16px; position: relative; }
 .dl-card.recommended { border-color: var(--pri); box-shadow: 0 0 0 3px rgba(37, 99, 235, .14), var(--shadow); }
 .dl-card .badge-rec { position: absolute; top: -12px; right: 18px; background: var(--grad); color: #fff; font-size: .74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: .03em; }
@@ -354,16 +354,6 @@ td b { color: var(--text); }
 .hash code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .76rem; padding: 4px 6px; }
 .copy { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); border-radius: 8px; padding: 4px 8px; font: 600 .76rem var(--font); cursor: pointer; }
 .copy:hover { border-color: var(--pri); color: var(--pri); }
-.fw-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.fw-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
-.fw-item div { flex: 1; min-width: 0; }
-.fw-item b { display: block; font-size: .94rem; }
-.fw-item small { color: var(--muted); display: block; font-size: .8rem; overflow-wrap: anywhere; }
-.fw-item a.btn { flex: none; }
-.release-box { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; }
-@media (max-width: 900px) { .release-box { grid-template-columns: 1fr; } }
-.release-box ul { margin: 0; padding-left: 1.2em; color: var(--text-2); }
-.release-box li { margin: 4px 0; overflow-wrap: anywhere; }
 .notice { display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; font-size: .92rem; background: var(--warn-soft); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent); }
 .notice.info { background: var(--pri-soft); color: var(--pri-ink); border-color: rgba(37, 99, 235, .2); }
 .notice .ic { flex: none; width: 20px; height: 20px; margin-top: 1px; }

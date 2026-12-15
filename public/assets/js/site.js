@@ -3,7 +3,8 @@
   'use strict';
   const R = window.AVRFLASH_RELEASE || { files: {} };
   const C = window.AVRFLASH_CONFIG || {};
-  const repo = String(window.AVRFLASH_REPO || C.githubRepo || '')
+  // an explicit githubRepo in config.js wins over the repository detected during the Vercel build
+  const repo = String(C.githubRepo || window.AVRFLASH_REPO || '')
     .trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/, '').replace(/\/+$/, '');
   const tag = C.releaseTag || 'latest';
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -99,7 +100,7 @@
       heroSecondary.href = '#download';
       heroSecondary.querySelector('use').setAttribute('href', '#i-windows');
       heroSecondary.querySelector('.btn-label').textContent = 'Windows & other systems';
-      heroSecondary.querySelector('.btn-sub').textContent = 'PC app · browser version · firmware';
+      heroSecondary.querySelector('.btn-sub').textContent = 'PC app · browser version';
     }
   } else if (hero && os !== 'windows' && os !== 'other') {
     hero.href = '#download';
