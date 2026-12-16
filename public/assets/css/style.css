@@ -522,14 +522,10 @@ td b { color: var(--text); }
   .pin-table, .pin-table tbody, .chips-table, .chips-table tbody, .spec-table, .spec-table tbody, .stack-sm, .stack-sm tbody { display: block; }
   .pin-table tr { display: grid; grid-template-columns: 62px minmax(0, 1fr); column-gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
   .pin-table td { padding: 0; border: 0; }
-  .pin-table td:first-child { grid-row: span 3; padding-top: 1px; }
+  .pin-table td:first-child { grid-row: span 2; padding-top: 1px; }
   .pin-table td:nth-child(2) { font-weight: 650; color: var(--text); }
-  .pin-table td:nth-child(3), .pin-table td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: .86rem; }
-  .pin-table td:nth-child(3)::before { content: "AVR\00a0\2192\00a0"; font-weight: 650; }
-  .pin-table td:nth-child(4)::before { content: "ESP\00a0\2192\00a0"; font-weight: 650; }
-  .pin-table td.na { display: none; }
-  .esp-table td:nth-child(2)::before { content: "BOOT pin:\00a0"; color: var(--muted); }
-  .esp-table td:nth-child(3)::before { content: "Bootloader at:\00a0"; color: var(--muted); }
+  .pin-table td:nth-child(3) { color: var(--muted); font-size: .86rem; }
+  .pin-table td:nth-child(3)::before { content: "\2192\00a0"; }
   .chips-table tr, .spec-table tr, .stack-sm tr { display: block; padding: 12px 14px; border-bottom: 1px solid var(--border); }
   .chips-table td, .spec-table td, .stack-sm td { display: block; width: auto !important; padding: 0; border: 0; white-space: normal !important; }
   .chips-table td:first-child, .stack-sm td:first-child { margin-bottom: 3px; font-weight: 700; color: var(--text); }

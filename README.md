@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="public/assets/img/og-image.png" alt="AVR-Flash – program AVR and ESP chips over WiFi with the Windows and Android app" width="100%">
+<img src="public/assets/img/og-image.png" alt="AVR-Flash – program AVR chips over WiFi with the Windows and Android app" width="100%">
 
 # AVR-Flash – user manual & guide
 
-**Wireless programmer for AVR microcontrollers and ESP8266 / ESP32 chips, with a free app for Windows and Android.**<br>
-Burn bootloaders, write flash and EEPROM, set fuses and lock bits, flash ESP firmware – from your PC or phone,<br>
+**Wireless ISP programmer for AVR microcontrollers, with a free app for Windows and Android.**<br>
+Burn bootloaders, write flash and EEPROM, set fuses and lock bits – from your PC or phone,<br>
 without a USBasp, drivers or a cable to the computer.
 
-[![Latest release](https://img.shields.io/github/v/release/MannPatel116/Avr-Flash?label=release&color=2563eb)](https://github.com/MannPatel116/Avr-Flash/releases/latest) [![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4)](#download) [![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-3DDC84)](#download) [![80 AVR chips](https://img.shields.io/badge/AVR%20chips-80-7c3aed)](#16-supported-chips) [![ESP chips](https://img.shields.io/badge/ESP%20chips-ESP8266%20%C2%B7%20ESP32%20family-e7352c)](#13-program-esp-chips)
+[![Latest release](https://img.shields.io/github/v/release/MannPatel116/Avr-Flash?label=release&color=2563eb)](https://github.com/MannPatel116/Avr-Flash/releases/latest) [![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4)](#download) [![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-3DDC84)](#download) [![80 AVR chips](https://img.shields.io/badge/AVR%20chips-80-7c3aed)](#15-supported-chips)
 
-[**Website**](https://avr-flash.vercel.app) · [**Download**](#download) · [**Quick start**](#quick-start) · [**User manual**](#user-manual) · [**Troubleshooting**](#18-troubleshooting)
+[**Website**](https://avr-flash.vercel.app) · [**Download**](#download) · [**Quick start**](#quick-start) · [**User manual**](#user-manual) · [**Troubleshooting**](#17-troubleshooting)
 
 </div>
 
@@ -20,10 +20,10 @@ without a USBasp, drivers or a cable to the computer.
 
 | System | Download | Note |
 |---|---|---|
-| **Windows 10 / 11** (64-bit) | [**Installer** – AVR-Flash-Setup-1.4.0.exe](https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Setup-1.4.0.exe) (116 MB)<br>[Portable – no installation](https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Portable-1.4.0.exe) (105 MB) | No administrator rights needed |
-| **Android 6.0 or newer** | [**AVR-Flash.apk**](https://avr-flash.vercel.app/downloads/AVR-Flash.apk) (157 KB) | WiFi only – no Bluetooth or location permission |
+| **Windows 10 / 11** (64-bit) | [**Installer** – AVR-Flash-Setup-1.3.2.exe](https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Setup-1.3.2.exe) (116 MB)<br>[Portable – no installation](https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Portable-1.3.2.exe) (105 MB) | No administrator rights needed |
+| **Android 6.0 or newer** | [**AVR-Flash.apk**](https://avr-flash.vercel.app/downloads/AVR-Flash.apk) (149 KB) | WiFi only – no Bluetooth or location permission |
 
-App **1.4.0** · programmer firmware **1.2.0** · all versions: [Releases](https://github.com/MannPatel116/Avr-Flash/releases) · SHA-256 checksums: [SHA256SUMS.txt](public/downloads/SHA256SUMS.txt)
+App **1.3.2** · programmer firmware **1.1.0** · all versions: [Releases](https://github.com/MannPatel116/Avr-Flash/releases) · SHA-256 checksums: [SHA256SUMS.txt](public/downloads/SHA256SUMS.txt)
 
 ## What it does
 
@@ -33,7 +33,6 @@ App **1.4.0** · programmer firmware **1.2.0** · all versions: [Releases](https
 - **Serial bootloader mode** – upload sketches through Optiboot, like the Arduino IDE
 - **Stand-alone START button** – burn chip after chip without phone or PC; green LED = OK, red LED = error
 - **Rescue clock** – revive a chip that was set to an external clock by mistake
-- **ESP chips** – flash ESP8266, ESP32, ESP32-S2 / S3 / C2 / C3 / C5 / C6 / C61 / H2 / P4 firmware (.bin) through their ROM bootloader, like esptool: detect, write, MD5 verify, erase
 - **80 AVR chips** – ATmega, ATtiny, AT90USB and AT90CAN, detected automatically by their signature
 - **2 MB file library** on the programmer – works offline, no internet, no drivers, no COM ports
 
@@ -68,19 +67,18 @@ App **1.4.0** · programmer firmware **1.2.0** · all versions: [Releases](https
 10. [Fuses & lock bits](#10-fuses--lock-bits)
 11. [Stand-alone START button](#11-stand-alone-start-button)
 12. [Serial bootloader mode](#12-serial-bootloader-mode)
-13. [Program ESP chips](#13-program-esp-chips)
-14. [Rescue a chip](#14-rescue-a-chip)
-15. [Bit clock guide](#15-bit-clock-guide)
-16. [Supported chips](#16-supported-chips)
-17. [Firmware update](#17-firmware-update)
-18. [Troubleshooting](#18-troubleshooting)
-19. [Specifications](#19-specifications)
+13. [Rescue a chip](#13-rescue-a-chip)
+14. [Bit clock guide](#14-bit-clock-guide)
+15. [Supported chips](#15-supported-chips)
+16. [Firmware update](#16-firmware-update)
+17. [Troubleshooting](#17-troubleshooting)
+18. [Specifications](#18-specifications)
 
 The same manual is on the website, printable or as PDF: [avr-flash.vercel.app/manual](https://avr-flash.vercel.app/manual)
 
 ## 1. Overview
 
-AVR-Flash is a wireless in-system programmer (ISP) for AVR microcontrollers that also flashes ESP8266 and ESP32-family chips through their serial ROM bootloader. It consists of the **programmer board** and the free **AVR-Flash app** for Windows and Android. The app connects to the programmer over WiFi and offers everything you know from AVRDUDE / AVRDUDESS – see [What it does](#what-it-does).
+AVR-Flash is a wireless in-system programmer (ISP) for AVR microcontrollers. It consists of the **programmer board** and the free **AVR-Flash app** for Windows and Android. The app connects to the programmer over WiFi and offers everything you know from AVRDUDE / AVRDUDESS – see [What it does](#what-it-does).
 
 **You need:** the AVR-Flash programmer, a USB-C cable with a 5 V USB charger or a PC USB port, a Windows 10/11 PC or an Android phone/tablet (Android 6.0 or newer), the chip to program and six jumper wires (or an ISP cable).
 
@@ -101,18 +99,18 @@ The programmer has a 10-pin header for the target, a result LED, a START button 
 
 <p align="center"><img src="public/assets/img/board-pinout.webp" alt="The AVR-Flash programmer and its 10-pin header: +5V, GND, +3V3, RTS, CLK, MISO, MOSI, TX, RX, XTAL" width="440"></p>
 
-| Pin | Function | Connect to the AVR | Connect to an ESP |
-|---|---|---|---|
-| **+5V** | 5 V from USB | Only to supply a 5 V chip behind a level shifter | 5V / VIN of a dev board |
-| **GND** | Ground | GND | GND |
-| **+3V3** | 3.3 V supply for the chip | VCC and AVCC | 3V3 of a bare module |
-| **RTS** | Reset of the chip | RESET | EN (CHIP_PU / RST) |
-| **CLK** | ISP clock | SCK | BOOT (GPIO0, GPIO9 …) |
-| **MISO** | ISP data from the chip | MISO | – |
-| **MOSI** | ISP data to the chip | MOSI | – |
-| **TX** | Serial data to the chip (bootloader mode) | RXD | RXD0 |
-| **RX** | Serial data from the chip (bootloader mode) | TXD | TXD0 |
-| **XTAL** | Rescue clock (only for a chip set to an external clock) | XTAL1 – only while rescuing | – |
+| Pin | Function | Connect to the AVR |
+|---|---|---|
+| **+5V** | 5 V from USB | Only to supply a 5 V chip behind a level shifter |
+| **GND** | Ground | GND |
+| **+3V3** | 3.3 V supply for the chip | VCC and AVCC |
+| **RTS** | Reset of the chip | RESET |
+| **CLK** | ISP clock | SCK |
+| **MISO** | ISP data from the chip | MISO |
+| **MOSI** | ISP data to the chip | MOSI |
+| **TX** | Serial data to the chip (bootloader mode) | RXD |
+| **RX** | Serial data from the chip (bootloader mode) | TXD |
+| **XTAL** | Rescue clock (only for a chip set to an external clock) | XTAL1 – only while rescuing |
 
 ### LEDs
 
@@ -130,7 +128,7 @@ At power-up both result colours light for 0.4 s as a lamp test.
 
 ### Buttons
 
-- **START** (next to the USB socket) runs the saved job – a bootloader burn or an ESP write – see [Stand-alone START button](#11-stand-alone-start-button).
+- **START** (next to the USB socket) burns the saved bootloader settings – see [Stand-alone START button](#11-stand-alone-start-button).
 - The other button next to the USB socket restarts the programmer.
 - Do not hold START while you plug in the power: the programmer would start in its firmware-update mode. Unplug and plug in again to leave it.
 
@@ -138,7 +136,7 @@ At power-up both result colours light for 0.4 s as a lamp test.
 
 ### Windows 10 / 11
 
-1. Download the **installer** ([AVR-Flash-Setup-1.4.0.exe](https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Setup-1.4.0.exe)) and run it. It installs AVR-Flash for your user with a desktop and Start-menu shortcut – no administrator rights needed. The **portable** file ([AVR-Flash-Portable-1.4.0.exe](https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Portable-1.4.0.exe)) starts without installing (a few seconds slower to start).
+1. Download the **installer** ([AVR-Flash-Setup-1.3.2.exe](https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Setup-1.3.2.exe)) and run it. It installs AVR-Flash for your user with a desktop and Start-menu shortcut – no administrator rights needed. The **portable** file ([AVR-Flash-Portable-1.3.2.exe](https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Portable-1.3.2.exe)) starts without installing (a few seconds slower to start).
 2. The program is not code-signed. If SmartScreen shows "Windows protected your PC", click **More info** → **Run anyway**.
 3. When Windows asks whether AVR-Flash may use the network, allow **private networks** – the network search needs it.
 
@@ -227,7 +225,7 @@ On a PC the app shows a sidebar and a live console; on a phone the pages are tab
 
 - **Target:** **Detect** reads the signature, memory sizes, calibration byte, fuses and lock bits. **Chip erase** erases flash, EEPROM (unless EESAVE is programmed) and lock bits. **Reset** restarts the program on the chip.
 - **Programmer:** interface (ISP or serial bootloader), MCU (*Auto-detect* or a fixed chip), bit clock, baud rate (serial mode), and the avrdude options **Auto slow-down**, **Erase chip -e**, **No auto-erase -D**, **No verify -V**, **Force -F** (ignore a signature mismatch) and **Trim 0xFF on read**.
-- **Rescue clock:** see [Rescue a chip](#14-rescue-a-chip).
+- **Rescue clock:** see [Rescue a chip](#13-rescue-a-chip).
 
 ### Files
 
@@ -246,14 +244,6 @@ Fuse values, presets and the bit editor – see [Fuses & lock bits](#10-fuses--l
 ### Bootloader
 
 The **Burn bootloader** card and the **START button** card – see [Burn a bootloader](#8-burn-a-bootloader) and [Stand-alone START button](#11-stand-alone-start-button).
-
-### ESP
-
-Programs ESP8266 and ESP32-family chips – see [Program ESP chips](#13-program-esp-chips).
-
-- **ESP target:** **Detect** shows the chip and its revision, the MAC address and the flash size. **Erase flash** erases the whole flash, **Reset** restarts the ESP's firmware.
-- **Write flash:** up to 8 `.bin` files with their flash addresses, layouts for the usual Arduino / ESP-IDF builds, **Write**, **Verify** and **Save for START**.
-- **Connection:** chip (*Auto-detect* or fixed), baud rate, **Auto reset**, **Verify**, **Run after**, **Erase all first**, **Force**, and the wiring of the selected chip.
 
 ### Settings
 
@@ -308,7 +298,7 @@ In the Arduino IDE use **Sketch › Export Compiled Binary**:
 
 - **SPIEN** is always kept programmed – it cannot be changed over ISP.
 - **RSTDISBL / DWEN:** you must type `YES`; afterwards the chip can only be programmed with a high-voltage programmer.
-- **Clock source:** after selecting a crystal or an external clock, that clock must be present or the chip stops (see [Rescue a chip](#14-rescue-a-chip)). A 128 kHz clock needs a bit clock of 32 kHz or less.
+- **Clock source:** after selecting a crystal or an external clock, that clock must be present or the chip stops (see [Rescue a chip](#13-rescue-a-chip)). A 128 kHz clock needs a bit clock of 32 kHz or less.
 - **Lock bits** can only be cleared again with a chip erase (which also erases the flash).
 - New ATmega64 / 128 chips come in ATmega103 compatibility mode (M103C programmed) – the app warns about it and offers a preset that switches it off.
 
@@ -332,8 +322,7 @@ Burn chip after chip without phone or PC:
 - The LED stays on until the next press. The app shows the same result and an OK / failed counter since power-up.
 - **Run saved** in the app does exactly what the button does.
 - The button works without any network or app connection.
-- The LED also shows the result of jobs started from the app; the counter counts bootloader burns and ESP writes.
-- **ESP chips:** set up the **ESP** page (files, chip, options) and press **Save for START** there – the button then writes the ESP instead of burning an AVR bootloader. Saving on either page replaces the other job.
+- The LED also shows the result of jobs started from the app; the counter only counts bootloader burns.
 - **Tip:** save a `*.with_bootloader.hex` to burn the bootloader *and* a program with one press.
 
 ## 12. Serial bootloader mode
@@ -348,67 +337,7 @@ Uploads a program through a bootloader that is already on the chip (Optiboot / A
 - Images that reach into the bootloader area (the last 512 bytes) are refused.
 - On an Arduino Uno the on-board USB chip also drives the RX line: unplug its USB cable or use ISP.
 
-## 13. Program ESP chips
-
-AVR-Flash also flashes Espressif chips through the serial bootloader in their ROM – the same way as esptool. Nothing has to be installed on the ESP first, and the chip is detected automatically.
-
-<p align="center">
-  <img src="public/assets/img/app-pc-esp.webp" alt="AVR-Flash on Windows: the ESP page after writing an ESP32-C3 build" width="68%">
-  &nbsp;
-  <img src="public/assets/img/app-phone-esp.webp" alt="AVR-Flash on Android: the Write flash card of the ESP page" width="22%">
-</p>
-
-| Chips | Bootloader address | BOOT pin |
-|---|---|---|
-| ESP8266EX, ESP8285 | one image at 0x0 | GPIO0 |
-| ESP32, ESP32-S2 | 0x1000 | GPIO0 |
-| ESP32-S3 | 0x0 | GPIO0 |
-| ESP32-C2 (ESP8684), ESP32-C3, ESP32-C6, ESP32-C61, ESP32-H2 | 0x0 | GPIO9 |
-| ESP32-C5 | 0x2000 | GPIO28 |
-| ESP32-P4 | 0x2000 | GPIO35 |
-
-### Wiring
-
-| Programmer pin | ESP pin | Note |
-|---|---|---|
-| **TX** | RXD0 | ESP8266 / ESP32: GPIO3 · S2 / S3: GPIO44 · C2: GPIO19 · C3: GPIO20 · C5: GPIO12 · C6: GPIO17 · C61: GPIO10 · H2: GPIO23 · P4: GPIO38 |
-| **RX** | TXD0 | ESP8266 / ESP32: GPIO1 · S2 / S3: GPIO43 · C2: GPIO20 · C3: GPIO21 · C5: GPIO11 · C6: GPIO16 · C61: GPIO11 · H2: GPIO24 · P4: GPIO37 |
-| **RTS** | EN (CHIP_PU / RST) | resets the ESP |
-| **CLK** | BOOT | held low at reset for the download mode (see the table above) |
-| **GND** | GND | always |
-| **+5V** or **+3V3** | 5V / VIN, or 3V3 | dev board: +5V to its 5V pin; bare module: +3V3 to 3V3 |
-
-- **Dev board** (NodeMCU, DevKitC, Super Mini …): use the pins marked TX, RX, EN / RST and BOOT / IO0 / IO9, and **unplug its own USB cable** – its USB chip would also drive RXD0.
-- **Bare module:** a 10 kΩ pull-up and 1 µF on EN, 10 µF + 100 nF on 3V3, and the other strapping pins at reset: ESP8266 GPIO2 high and GPIO15 low · ESP32 GPIO2 low or open · S2 / S3 GPIO46 low or open · C2 / C3 / C6 / C61 / H2 GPIO8 high · C5 GPIO27 high · P4 GPIO36 high.
-- Signals are 3.3 V on both sides – no level shifter. A running ESP with WiFi can draw 500 mA peaks: power a bare module from a strong 3.3 V supply once it runs its firmware.
-- **Without RTS / CLK:** hold BOOT, tap RESET, release BOOT, then switch **Auto reset** off on the ESP page.
-
-### Write a firmware
-
-1. **Make the .bin files.** Arduino IDE: **Sketch › Export Compiled Binary** puts them into the sketch's `build` folder – `sketch.ino.bin` (the application), `sketch.ino.bootloader.bin`, `sketch.ino.partitions.bin`, and with ESP32 core 3.x `sketch.ino.merged.bin` (everything in one file). `boot_app0.bin` is in the ESP32 core (`tools/partitions`). ESP-IDF: `idf.py build` (bootloader, partition table, app) or `esptool merge_bin`.
-2. **Upload them** on the **Files** page (or tap a file › *Use for ESP*).
-3. **ESP › Detect** shows chip, MAC and flash size.
-4. **Layout:**
-   - *Application* – `sketch.ino.bin` at 0x10000 (ESP8266: at 0x0). Updates the program, keeps bootloader and partitions.
-   - *Complete image at 0x0* – one merged `.bin`.
-   - *Bootloader + partitions + boot_app0 + application* – for a new or erased chip; the bootloader address follows the chip.
-   - *Custom* – any files and addresses (multiples of 0x1000), up to 8.
-5. **Write.** The files are written in 4 KB sectors – blank sectors are only erased – then compared by their MD5 and the ESP restarts into the new firmware.
-
-| Option | Meaning |
-|---|---|
-| Chip | *Auto-detect*, or a fixed chip: a different chip is refused |
-| Baud rate | Speed after the connection at 115200. The ESP8266 programmer stays at 115200 (about 10 KB/s – a 1 MB firmware takes about 2 minutes); ESP32-based programmers go up to 921600 |
-| Auto reset | RTS / CLK put the ESP into its download mode – off: by hand, see above |
-| Verify | MD5 of every file after writing (the ESP8266 ROM has no MD5 command – there every block is checked by its checksum) |
-| Run after | Restart the ESP when the job is done |
-| Erase all first | Erase the whole flash before writing – also Wi-Fi settings, NVS and file system |
-| Force | Write images built for another chip, or a bootloader at the wrong address (otherwise refused, like esptool) |
-
-> [!NOTE]
-> Plain images only: on a chip with flash encryption the app warns that the written firmware will not start, and with secure boot only signed images start. The ESP flash cannot be read back to a file.
-
-## 14. Rescue a chip
+## 13. Rescue a chip
 
 **The chip was set to an external clock or a crystal that is missing:**
 
@@ -420,7 +349,7 @@ AVR-Flash also flashes Espressif chips through the serial bootloader in their RO
 > [!CAUTION]
 > **RSTDISBL or DWEN programmed:** the chip no longer answers over ISP. Only a high-voltage (parallel or HVSP) programmer can reset these fuses.
 
-## 15. Bit clock guide
+## 14. Bit clock guide
 
 The ISP bit clock must be lower than ¼ of the chip's clock. With **Auto slow-down** the programmer retries at ¼, 1/16 … of the selected clock if the chip does not answer.
 
@@ -433,7 +362,7 @@ The ISP bit clock must be lower than ¼ of the chip's clock. With **Auto slow-do
 
 A full 32 KB write and verify takes about 3 s at 2 MHz and about 20 s at 125 kHz; a small sketch about 1 s.
 
-## 16. Supported chips
+## 15. Supported chips
 
 AVR-Flash programs **80 AVR chips**, detected automatically by their signature:
 
@@ -452,9 +381,7 @@ AVR-Flash programs **80 AVR chips**, detected automatically by their signature:
 - ATmega64/128 and AT90CAN are programmed through PDI/PDO – see the note in [Connect a chip](#6-connect-a-chip).
 - **Not supported:** TPI chips (ATtiny4/5/9/10/20/40) and UPDI chips (ATtiny 0/1/2-series, ATmega4809, AVR DA/DB).
 
-**ESP chips:** ESP8266EX, ESP8285, ESP32, ESP32-S2, ESP32-S3, ESP32-C2 (ESP8684), ESP32-C3, ESP32-C5, ESP32-C6, ESP32-C61, ESP32-H2 and ESP32-P4 – see [Program ESP chips](#13-program-esp-chips).
-
-## 17. Firmware update
+## 16. Firmware update
 
 The programmer comes with the firmware installed. If you get a firmware update file (`.bin`) for it, install it like this. Your files, WiFi and START button settings are kept.
 
@@ -483,13 +410,13 @@ Install the board package *esp8266 by ESP8266 Community 3.1.x*, open the sketch 
 | Erase Flash | Only Sketch (keeps files and settings) |
 | Everything else | default |
 
-## 18. Troubleshooting
+## 17. Troubleshooting
 
 | Problem | What to do |
 |---|---|
 | **The app does not find the programmer** | The PC / phone must be in the same WiFi. In the programmer's own WiFi the address is `192.168.4.1`. On Android stay connected even if it says "no internet". On Windows allow AVR-Flash in the firewall for private networks. You can always type the IP address shown by your router, or `avr-flash.local`. |
 | **"AVR-Flash is in use"** | Another app is connected. Choose **Take over**. |
-| **Target not responding** | Check the six wires, GND and the power of the chip. Use 125 kHz for a new chip and keep auto slow-down on. A chip whose fuses select a crystal needs it – or use the [rescue clock](#14-rescue-a-chip). ATmega64/128 and AT90CAN use the PDI/PDO pins. |
+| **Target not responding** | Check the six wires, GND and the power of the chip. Use 125 kHz for a new chip and keep auto slow-down on. A chip whose fuses select a crystal needs it – or use the [rescue clock](#13-rescue-a-chip). ATmega64/128 and AT90CAN use the PDI/PDO pins. |
 | **Unknown signature / signature mismatch** | Set MCU to *Auto-detect*. A signature of 000000 or FFFFFF means a wiring or clock problem. Use Force -F only if you are sure about the chip. |
 | **Verification failed** | Lower the bit clock and check the power supply. Lock bits that are set block writing – do a chip erase first. |
 | **Lock bits cannot be cleared** | Lock bits can only be cleared with a chip erase. |
@@ -497,28 +424,22 @@ Install the board package *esp8266 by ESP8266 Community 3.1.x*, open the sketch 
 | **The program runs 8× or 16× too slowly** | The chip still runs on its internal 1 MHz clock (CKDIV8). Write the fuses for your board (preset) and fit the crystal they select. |
 | **The chip does not start after burning the Arduino bootloader** | The Uno fuses select a 16 MHz crystal: fit it with two 22 pF capacitors. |
 | **Serial upload fails** | Check the baud rate (115200 or 57600), TX → RXD and RX → TXD, and that RTS is wired to RESET. Unplug the USB cable of an Arduino Uno. |
-| **ESP: "No answer from the ESP's ROM bootloader"** | Check TX → RXD0, RX ← TXD0, GND and the power of the ESP; for Auto reset also RTS → EN and CLK → BOOT. Unplug the USB cable of a dev board. Or enter the download mode by hand (hold BOOT, tap RESET) and switch Auto reset off. |
-| **ESP: "… is an image for the ESP32-S3, not for the ESP32"** | The file was built for another chip – select the right board in the Arduino IDE and export again. |
-| **ESP: "… starts its bootloader from 0x…"** | The bootloader goes to 0x1000 on the ESP32 / S2, 0x2000 on the C5 / P4 and 0x0 on the others – use the layout *Bootloader + partitions + …* after **Detect**. |
-| **ESP: verification failed or the connection breaks** | Choose a lower baud rate, use short wires and a stable supply. |
-| **ESP: the new firmware does not start** | Write the complete layout (bootloader, partitions, boot_app0, application) or a merged image at 0x0; check the flash size the firmware was built for. |
 | **Windows SmartScreen / Android Play Protect warning** | See [Install the app](#4-install-the-app). Compare the file with the [SHA-256 checksums](public/downloads/SHA256SUMS.txt). |
 
-## 19. Specifications
+## 18. Specifications
 
 | Item | Value |
 |---|---|
 | Programming interface | ISP (SPI), bit clock 1 kHz – 2 MHz with automatic slow-down |
 | Serial bootloader mode | STK500v1 (Optiboot, ATmegaBOOT), 19 200 – 115 200 baud |
-| Supported chips | 80 AVR microcontrollers (ATmega, ATtiny, AT90USB, AT90CAN); ESP8266 / ESP8285 and the ESP32 family (ESP32, -S2, -S3, -C2, -C3, -C5, -C6, -C61, -H2, -P4) |
-| ESP programming | ROM serial bootloader: detect (chip, revision, MAC, flash size), write up to 8 .bin files, MD5 verify, erase; 115 200 baud (ESP8266 programmer), up to 921 600 baud (ESP32 programmers) |
+| Supported chips | 80 AVR microcontrollers (ATmega, ATtiny, AT90USB, AT90CAN) |
 | Operations | Flash and EEPROM write / verify / read, fuses, lock bits, chip erase, signature and calibration byte, burn bootloader, one-click "Program!" |
 | File formats | Intel HEX (.hex, .eep), binary (.bin) |
 | File library | 2 MB on the programmer |
 | Rescue clock | 1, 2, 4 or 8 MHz on XTAL |
 | Signal level | 3.3 V (5 V targets through a level shifter) |
 | Power | USB-C, 5 V |
-| Indicators & controls | Status LED (WiFi, busy), result LED (green / red), START button (bootloader burn or ESP write) |
+| Indicators & controls | Status LED (WiFi, busy), result LED (green / red), START button |
 | Wireless | WiFi 2.4 GHz – own network `AVR-Flash-XXXX` or your router; network search and `avr-flash.local` |
 | Apps | Windows 10 / 11 (64-bit), Android 6.0+ |
 | Speed | 32 KB write + verify in about 3 s at 2 MHz (about 20 s at 125 kHz) |
@@ -529,6 +450,6 @@ Install the board package *esp8266 by ESP8266 Community 3.1.x*, open the sketch 
 
 - **Online manual** (printable, Save as PDF): [avr-flash.vercel.app/manual](https://avr-flash.vercel.app/manual)
 - **Report a problem:** [GitHub Issues](https://github.com/MannPatel116/Avr-Flash/issues)
-- **This repository** also contains the product website (`public/`), which is deployed to Vercel.
+- **This repository** also contains the product website (`public/`), which is deployed to Vercel – see [WEBSITE.md](WEBSITE.md).
 
 <sub>The built-in Optiboot bootloader is licensed under the GNU GPL v2. AVR, ATmega and ATtiny are trademarks of Microchip Technology Inc.</sub>

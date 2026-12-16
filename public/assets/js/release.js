@@ -1,26 +1,26 @@
 // Written by scripts/update-release.mjs - versions, sizes and SHA-256 of the downloads.
 window.AVRFLASH_RELEASE = {
-  "appVersion": "1.4.0",
-  "firmwareVersion": "1.2.0",
-  "date": "2026-12-16",
+  "appVersion": "1.3.2",
+  "firmwareVersion": "1.1.0",
+  "date": "2026-12-15",
   "files": {
     "windowsSetup": {
-      "name": "AVR-Flash-Setup-1.4.0.exe",
+      "name": "AVR-Flash-Setup-1.3.2.exe",
       "path": null,
-      "bytes": 121558156,
-      "sha256": "5c380855df76be309a113823076dfe6d32128b042de1e1bcfc61037a31780dea"
+      "bytes": 121552952,
+      "sha256": "182f59c8d9b8ccdc31b347a50594f06c2de315b0f4ee24c91d314ad47278166a"
     },
     "windowsPortable": {
-      "name": "AVR-Flash-Portable-1.4.0.exe",
+      "name": "AVR-Flash-Portable-1.3.2.exe",
       "path": null,
-      "bytes": 110550630,
-      "sha256": "f049bf259c1fb401ff01303d49eb1ed591786734fd1b45f06e858276a318b03a"
+      "bytes": 110543767,
+      "sha256": "46a227831b35fbb9d47b702495d384420e3cd4d79611be1ef8026b8447d93d1a"
     },
     "android": {
       "name": "AVR-Flash.apk",
       "path": "downloads/AVR-Flash.apk",
-      "bytes": 160937,
-      "sha256": "cd683caa596b72181805ddab12b36067efe08d1ecfd41031a47e280591bd6a5d"
+      "bytes": 152745,
+      "sha256": "faa66318a297cfb6d9ad316e0ee26f2a53b272b55f4c1adf7b4acb9a37f673a5"
     }
   }
 };

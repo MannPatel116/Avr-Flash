@@ -14,10 +14,10 @@
   <script src="assets/js/repo.js" defer></script>
   <script src="assets/js/site.js" defer></script>
   <title>AVR-Flash – Wireless AVR Programmer with Windows &amp; Android App</title>
-  <meta name="description" content="AVR-Flash programs AVR microcontrollers and ESP8266 / ESP32 chips over WiFi: burn Arduino bootloaders, write flash and EEPROM, set fuses and lock bits, flash ESP firmware from a Windows PC or Android phone. 80 AVR chips, the whole ESP32 family, stand-alone START button.">
+  <meta name="description" content="AVR-Flash programs AVR microcontrollers over WiFi: burn Arduino bootloaders, write flash and EEPROM, set fuses and lock bits from a Windows PC or Android phone. 80 supported chips, stand-alone START button.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AVR-Flash – program AVR chips over WiFi">
-  <meta property="og:description" content="Burn bootloaders, flash firmware and set fuses from your PC or phone. Free app for Windows and Android, 80 AVR chips plus ESP8266 and ESP32.">
+  <meta property="og:description" content="Burn bootloaders, flash firmware and set fuses from your PC or phone. Free app for Windows and Android, 80 AVR chips.">
   <meta property="og:image" content="assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -62,7 +62,6 @@
       <li><a href="#app">App</a></li>
       <li><a href="#hardware">Hardware</a></li>
       <li><a href="#chips">Chips</a></li>
-      <li><a href="#esp">ESP</a></li>
       <li><a href="manual.html">Manual</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -79,15 +78,15 @@
   <section class="hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="pill"><span class="dot"></span>New: ESP8266 &amp; ESP32 chips &middot; app <span data-version="app">1.4.0</span></span>
+        <span class="pill"><span class="dot"></span>New: 80 supported AVR chips &middot; app <span data-version="app">1.3.2</span></span>
         <h1>Program AVR chips <span class="grad-text">over WiFi.</span></h1>
-        <p class="lead">AVR-Flash is a wireless ISP programmer with a free app for Windows and Android. Burn bootloaders, write flash and EEPROM, set fuses and lock bits, flash ESP8266 and ESP32 firmware &ndash; from your PC or phone, without a USBasp, drivers or a cable to the computer.</p>
+        <p class="lead">AVR-Flash is a wireless ISP programmer with a free app for Windows and Android. Burn bootloaders, write flash and EEPROM, set fuses and lock bits &ndash; from your PC or phone, without a USBasp, drivers or a cable to the computer.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" id="heroPrimary" data-dl="windowsSetup" href="https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Setup-1.4.0.exe">
+          <a class="btn btn-primary btn-lg" id="heroPrimary" data-dl="windowsSetup" href="https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Setup-1.3.2.exe">
             <svg class="ic fill"><use href="#i-windows"/></svg>
             <span class="btn-txt"><span class="btn-label">Download for Windows</span><small class="btn-sub">Installer &middot; <span data-size="windowsSetup">116 MB</span> &middot; Windows 10 / 11</small></span>
           </a>
-          <a class="btn btn-lg" id="heroSecondary" href="#download"><svg class="ic fill"><use href="#i-android"/></svg><span class="btn-txt"><span class="btn-label">Get it for Android</span><small class="btn-sub">APK &middot; <span data-size="android">157 KB</span> &middot; Android 6.0+</small></span></a>
+          <a class="btn btn-lg" id="heroSecondary" href="#download"><svg class="ic fill"><use href="#i-android"/></svg><span class="btn-txt"><span class="btn-label">Get it for Android</span><small class="btn-sub">APK &middot; <span data-size="android">149 KB</span> &middot; Android 6.0+</small></span></a>
         </div>
         <ul class="hero-points">
           <li><svg class="ic"><use href="#i-check"/></svg>Free app, works offline</li>
@@ -114,7 +113,7 @@
       <div class="stat" role="listitem"><b>80</b><span>AVR chips supported</span></div>
       <div class="stat" role="listitem"><b>2 MHz</b><span>ISP bit clock</span></div>
       <div class="stat" role="listitem"><b>2 MB</b><span>file library on board</span></div>
-      <div class="stat" role="listitem"><b>11</b><span>ESP chip families</span></div>
+      <div class="stat" role="listitem"><b>1&ndash;8 MHz</b><span>rescue clock</span></div>
       <div class="stat" role="listitem"><b>0</b><span>drivers to install</span></div>
     </div>
   </div>
@@ -129,11 +128,11 @@
       </div>
       <div class="grid grid-4">
         <article class="card feature"><div class="f-ic"><svg class="ic"><use href="#i-wifi"/></svg></div><h3>Wireless</h3><p>The programmer opens its own WiFi or joins your router. Your PC or phone connects without USB drivers or COM ports.</p></article>
-        <article class="card feature"><div class="f-ic v"><svg class="ic"><use href="#i-monitor"/></svg></div><h3>Windows &amp; Android</h3><p>The same app on PC and phone: live console, progress bar, light and dark theme. Your files stay on the programmer &ndash; works offline.</p></article>
+        <article class="card feature"><div class="f-ic v"><svg class="ic"><use href="#i-monitor"/></svg></div><h3>Windows &amp; Android</h3><p>The same app on PC and phone: live console, progress bar, light and dark theme. Works offline.</p></article>
         <article class="card feature"><div class="f-ic c"><svg class="ic"><use href="#i-chip"/></svg></div><h3>Full ISP toolset</h3><p>Write, verify and read flash and EEPROM, fuses, lock bits, chip erase and signature &ndash; with the avrdude options -e, -D, -V and -F.</p></article>
         <article class="card feature"><div class="f-ic o"><svg class="ic"><use href="#i-flame"/></svg></div><h3>One-click bootloader</h3><p>Erase, unlock, fuses, bootloader, verify, lock &ndash; like &ldquo;Burn Bootloader&rdquo; in the Arduino IDE. Optiboot for the ATmega328P is built in.</p></article>
         <article class="card feature"><div class="f-ic g"><svg class="ic"><use href="#i-play"/></svg></div><h3>Stand-alone START button</h3><p>Save the burn settings once, then program chip after chip with one press. Green LED: OK. Red LED: error.</p></article>
-        <article class="card feature"><div class="f-ic"><svg class="ic"><use href="#i-cpu"/></svg></div><h3>ESP8266 &amp; ESP32 too</h3><p>Flash .bin firmware into the ESP8266 and the whole ESP32 family through their ROM bootloader, like esptool &ndash; with MD5 verify.</p></article>
+        <article class="card feature"><div class="f-ic"><svg class="ic"><use href="#i-folder"/></svg></div><h3>File library</h3><p>Keep many .hex, .bin and .eep files on the programmer and choose them for flash, EEPROM or the bootloader.</p></article>
         <article class="card feature"><div class="f-ic v"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Safe fuse editor</h3><p>Every fuse bit explained, presets for common boards, clock and brown-out selectors. Settings that lock out ISP must be confirmed.</p></article>
         <article class="card feature"><div class="f-ic r"><svg class="ic"><use href="#i-clock"/></svg></div><h3>Rescue clock</h3><p>Chip set to an external clock by mistake? The programmer feeds it a 1&ndash;8 MHz clock so you can correct the fuses.</p></article>
       </div>
@@ -218,18 +217,18 @@
         <p class="muted" style="font-size:1.08rem">A compact board with a 10-pin programming header, a result LED and a START button. Powered from USB&#8209;C.</p>
         <div class="table-wrap">
           <table class="pin-table">
-            <thead><tr><th>Pin</th><th>Function</th><th>Connect to the AVR</th><th>Connect to an ESP</th></tr></thead>
+            <thead><tr><th>Pin</th><th>Function</th><th>Connect to the AVR</th></tr></thead>
             <tbody>
-              <tr><td><span class="hp" style="background:#e5484d">+5V</span></td><td>5 V from USB</td><td>Only for a 5 V chip behind a level shifter</td><td>5V / VIN of a dev board</td></tr>
-              <tr><td><span class="hp" style="background:#5b6474">GND</span></td><td>Ground</td><td>GND</td><td>GND</td></tr>
-              <tr><td><span class="hp" style="background:#ee8a00">+3V3</span></td><td>3.3 V supply</td><td>VCC and AVCC</td><td>3V3 of a bare module</td></tr>
-              <tr><td><span class="hp" style="background:#9b59f6">RTS</span></td><td>Reset of the chip</td><td>RESET</td><td>EN (RST)</td></tr>
-              <tr><td><span class="hp" style="background:#2f7ff5">CLK</span></td><td>ISP clock</td><td>SCK</td><td>BOOT (GPIO0, GPIO9&hellip;)</td></tr>
-              <tr><td><span class="hp" style="background:#12a594">MISO</span></td><td>ISP data from the chip</td><td>MISO</td><td class="na">&ndash;</td></tr>
-              <tr><td><span class="hp" style="background:#5aae16">MOSI</span></td><td>ISP data to the chip</td><td>MOSI</td><td class="na">&ndash;</td></tr>
-              <tr><td><span class="hp" style="background:#d49b00">TX</span></td><td>Serial data to the chip</td><td>RXD (bootloader mode)</td><td>RXD0</td></tr>
-              <tr><td><span class="hp" style="background:#e0457b">RX</span></td><td>Serial data from the chip</td><td>TXD (bootloader mode)</td><td>TXD0</td></tr>
-              <tr><td><span class="hp" style="background:#0ea5c6">XTAL</span></td><td>Rescue clock</td><td>XTAL1 &ndash; only while rescuing a chip</td><td class="na">&ndash;</td></tr>
+              <tr><td><span class="hp" style="background:#e5484d">+5V</span></td><td>5 V from USB</td><td>Only for a 5 V chip behind a level shifter</td></tr>
+              <tr><td><span class="hp" style="background:#5b6474">GND</span></td><td>Ground</td><td>GND</td></tr>
+              <tr><td><span class="hp" style="background:#ee8a00">+3V3</span></td><td>3.3 V supply</td><td>VCC and AVCC</td></tr>
+              <tr><td><span class="hp" style="background:#9b59f6">RTS</span></td><td>Reset of the chip</td><td>RESET</td></tr>
+              <tr><td><span class="hp" style="background:#2f7ff5">CLK</span></td><td>ISP clock</td><td>SCK</td></tr>
+              <tr><td><span class="hp" style="background:#12a594">MISO</span></td><td>ISP data from the chip</td><td>MISO</td></tr>
+              <tr><td><span class="hp" style="background:#5aae16">MOSI</span></td><td>ISP data to the chip</td><td>MOSI</td></tr>
+              <tr><td><span class="hp" style="background:#d49b00">TX</span></td><td>Serial data to the chip</td><td>RXD (bootloader mode)</td></tr>
+              <tr><td><span class="hp" style="background:#e0457b">RX</span></td><td>Serial data from the chip</td><td>TXD (bootloader mode)</td></tr>
+              <tr><td><span class="hp" style="background:#0ea5c6">XTAL</span></td><td>Rescue clock</td><td>XTAL1 &ndash; only while rescuing a chip</td></tr>
             </tbody>
           </table>
         </div>
@@ -249,7 +248,6 @@
           <li><svg class="ic"><use href="#i-check-circle"/></svg><span><b>Save once:</b> bootloader file, fuses and lock bits are stored in the programmer and survive power-off.</span></li>
           <li><svg class="ic"><use href="#i-check-circle"/></svg><span><b>Press START:</b> erase, unlock, fuses, bootloader, verify and lock run automatically.</span></li>
           <li><svg class="ic"><use href="#i-check-circle"/></svg><span><b>Read the LED:</b> no phone, no PC, no network needed.</span></li>
-          <li><svg class="ic"><use href="#i-check-circle"/></svg><span><b>ESP boards too:</b> save an ESP write instead &ndash; every press flashes the next ESP with your firmware.</span></li>
         </ul>
         <div class="led-legend">
           <div class="led-row"><span class="led green blink"></span><span><b>Green blinking</b> &ndash; burning</span></div>
@@ -270,14 +268,14 @@
       <div class="section-head">
         <span class="eyebrow">Download</span>
         <h2>Get AVR-Flash</h2>
-        <p>Free apps for Windows and Android &ndash; app <b data-version="app">1.4.0</b>, programmer firmware <b data-version="firmware">1.2.0</b>, released <span data-release-date>December 16, 2026</span>.</p>
+        <p>Free apps for Windows and Android &ndash; app <b data-version="app">1.3.2</b>, programmer firmware <b data-version="firmware">1.1.0</b>, released <span data-release-date>December 15, 2026</span>.</p>
       </div>
       <div class="dl-grid">
         <article class="card dl-card" data-os-card="windows">
           <div class="dl-head"><div class="f-ic"><svg class="ic fill"><use href="#i-windows"/></svg></div><div><h3>Windows</h3><p>Windows 10 / 11 &middot; 64-bit</p></div></div>
           <div class="dl-actions">
-            <a class="btn btn-primary" data-dl="windowsSetup" href="https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Setup-1.4.0.exe"><svg class="ic"><use href="#i-download"/></svg>Installer <span class="size" data-size="windowsSetup">116 MB</span></a>
-            <a class="btn" data-dl="windowsPortable" href="https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Portable-1.4.0.exe"><svg class="ic"><use href="#i-download"/></svg>Portable &ndash; no installation <span class="size" data-size="windowsPortable">105 MB</span></a>
+            <a class="btn btn-primary" data-dl="windowsSetup" href="https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Setup-1.3.2.exe"><svg class="ic"><use href="#i-download"/></svg>Installer <span class="size" data-size="windowsSetup">116 MB</span></a>
+            <a class="btn" data-dl="windowsPortable" href="https://github.com/MannPatel116/Avr-Flash/releases/latest/download/AVR-Flash-Portable-1.3.2.exe"><svg class="ic"><use href="#i-download"/></svg>Portable &ndash; no installation <span class="size" data-size="windowsPortable">105 MB</span></a>
           </div>
           <ul class="dl-notes">
             <li><svg class="ic"><use href="#i-check"/></svg>Installs for your user &ndash; no administrator rights needed.</li>
@@ -290,7 +288,7 @@
         <article class="card dl-card" data-os-card="android">
           <div class="dl-head"><div class="f-ic g"><svg class="ic fill"><use href="#i-android"/></svg></div><div><h3>Android</h3><p>Phones &amp; tablets &middot; Android 6.0+</p></div></div>
           <div class="dl-actions">
-            <a class="btn btn-primary" data-dl="android" href="downloads/AVR-Flash.apk" download><svg class="ic"><use href="#i-download"/></svg>Download APK <span class="size" data-size="android">157 KB</span></a>
+            <a class="btn btn-primary" data-dl="android" href="downloads/AVR-Flash.apk" download><svg class="ic"><use href="#i-download"/></svg>Download APK <span class="size" data-size="android">149 KB</span></a>
           </div>
           <ul class="dl-notes">
             <li><svg class="ic"><use href="#i-check"/></svg>Open the file and tap <b>Install</b>; allow &ldquo;Install unknown apps&rdquo; once.</li>
@@ -308,8 +306,8 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Compatibility</span>
-        <h2>80 AVR chips &ndash; and the ESP family</h2>
-        <p>AVR chips are programmed through ISP (SPI), ESP chips through their ROM bootloader &ndash; all detected automatically.</p>
+        <h2>80 supported AVR chips</h2>
+        <p>All of them are programmed through ISP (SPI) and detected automatically by their signature.</p>
       </div>
       <div class="table-wrap">
         <table class="chips-table">
@@ -329,28 +327,6 @@
         <div class="notice info"><svg class="ic"><use href="#i-info"/></svg><p>Chips with the same signature are programmed the same way: ATmega8/16/32/64/128 use the <b>A</b> entries, ATmega48/88/168 the <b>A</b> and ATmega48P/88P/168P the <b>PA</b> entries, ATtiny13 = 13A, ATtiny2313 = 2313A, ATtiny24A/44A/84A = 24/44/84.</p></div>
         <div class="notice"><svg class="ic"><use href="#i-alert"/></svg><p><b>ATmega64/128 and AT90CAN</b> are programmed through PDI/PDO: MOSI &rarr; PE0, MISO &rarr; PE1, CLK &rarr; PB1. Not supported: TPI chips (ATtiny4/5/9/10/20/40) and UPDI chips (ATtiny 0/1/2-series, ATmega4809, AVR DA/DB).</p></div>
       </div>
-      <div class="section-head" id="esp" style="margin-top:56px">
-        <span class="eyebrow">ESP chips &middot; firmware 1.2.0+</span>
-        <h2>ESP8266 and the whole ESP32 family</h2>
-        <p>Flash .bin firmware through the serial bootloader in the chip&rsquo;s ROM &ndash; like esptool, from the <b>ESP</b> page of the app. Nothing to install on the ESP first.</p>
-      </div>
-      <div class="table-wrap">
-        <table class="chips-table esp-table">
-          <thead><tr><th>Chips</th><th>BOOT pin</th><th>Bootloader at</th></tr></thead>
-          <tbody>
-            <tr><td>ESP8266EX, ESP8285</td><td>GPIO0</td><td>one image at 0x0</td></tr>
-            <tr><td>ESP32, ESP32-S2</td><td>GPIO0</td><td>0x1000</td></tr>
-            <tr><td>ESP32-S3</td><td>GPIO0</td><td>0x0</td></tr>
-            <tr><td>ESP32-C2 (ESP8684), ESP32-C3, ESP32-C6, ESP32-C61, ESP32-H2</td><td>GPIO9</td><td>0x0</td></tr>
-            <tr><td>ESP32-C5</td><td>GPIO28</td><td>0x2000</td></tr>
-            <tr><td>ESP32-P4</td><td>GPIO35</td><td>0x2000</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="grid grid-2" style="margin-top:20px">
-        <div class="notice info"><svg class="ic"><use href="#i-info"/></svg><p><b>Wiring:</b> TX &rarr; RXD0, RX &rarr; TXD0, RTS &rarr; EN, CLK &rarr; BOOT, GND. Detect shows chip, revision, MAC and flash size; write up to 8 .bin files (merged image, or bootloader + partitions + app), verified by MD5. Images for another chip or a bootloader at the wrong address are refused.</p></div>
-        <div class="notice"><svg class="ic"><use href="#i-alert"/></svg><p>Unplug the USB cable of an ESP dev board while programming it. The ESP8266 programmer talks to ESP chips at 115&nbsp;200 baud (about 10&nbsp;KB/s). Plain images only &ndash; no flash encryption.</p></div>
-      </div>
     </div>
   </section>
 
@@ -366,15 +342,14 @@
           <tbody>
             <tr><td>Programming interface</td><td>ISP (SPI), bit clock 1 kHz &ndash; 2 MHz with automatic slow-down</td></tr>
             <tr><td>Serial bootloader mode</td><td>STK500v1 (Optiboot, ATmegaBOOT), 19&nbsp;200 &ndash; 115&nbsp;200 baud</td></tr>
-            <tr><td>Supported chips</td><td>80 AVR microcontrollers: ATmega, ATtiny, AT90USB, AT90CAN; ESP8266 / ESP8285 and ESP32, -S2, -S3, -C2, -C3, -C5, -C6, -C61, -H2, -P4</td></tr>
-            <tr><td>ESP programming</td><td>ROM serial bootloader: detect, write up to 8 .bin files, MD5 verify, erase flash; 115&nbsp;200 baud (ESP8266 programmer), up to 921&nbsp;600 baud (ESP32 programmers)</td></tr>
+            <tr><td>Supported chips</td><td>80 AVR microcontrollers: ATmega, ATtiny, AT90USB, AT90CAN</td></tr>
             <tr><td>Operations</td><td>Flash and EEPROM write / verify / read, fuses, lock bits, chip erase, signature and calibration byte, burn bootloader, one-click &ldquo;Program!&rdquo;</td></tr>
             <tr><td>File formats</td><td>Intel HEX (.hex, .eep) and binary (.bin); read-back as .hex or .bin</td></tr>
             <tr><td>File library</td><td>2 MB on the programmer</td></tr>
             <tr><td>Rescue clock</td><td>1, 2, 4 or 8 MHz on XTAL</td></tr>
             <tr><td>Signal level</td><td>3.3 V (5 V targets through a level shifter)</td></tr>
             <tr><td>Power</td><td>USB-C, 5 V</td></tr>
-            <tr><td>Indicators &amp; controls</td><td>Status LED (WiFi, busy), result LED (green / red), START button (bootloader burn or ESP write)</td></tr>
+            <tr><td>Indicators &amp; controls</td><td>Status LED (WiFi, busy), result LED (green / red), START button</td></tr>
             <tr><td>Wireless</td><td>WiFi 2.4 GHz: own network <code>AVR-Flash-XXXX</code> or your router; network search and <code>avr-flash.local</code></td></tr>
             <tr><td>Apps</td><td>Windows 10 / 11 (64-bit), Android 6.0+</td></tr>
             <tr><td>Speed</td><td>32 KB write + verify in about 3 s at 2 MHz (about 20 s at 125 kHz)</td></tr>
@@ -393,7 +368,6 @@
       </div>
       <div class="faq">
         <details><summary>Do I need a USBasp, an Arduino as ISP or any drivers?</summary><div><p>No. AVR-Flash is the programmer. Your PC or phone talks to it over WiFi, so there is nothing to install apart from the app.</p></div></details>
-        <details><summary>Can it program ESP8266 and ESP32 boards?</summary><div><p>Yes. Wire TX, RX, EN and BOOT of the ESP to the programmer and open the <b>ESP</b> page: Detect, then write your Arduino or ESP-IDF .bin files &ndash; the app knows the addresses for every chip. See <a href="manual.html#esp">Program ESP chips</a> in the manual.</p></div></details>
         <details><summary>Does it need the internet?</summary><div><p>No. The programmer opens its own WiFi network and the apps work offline. Joining your router is optional.</p></div></details>
         <details><summary>Can I program a 5 V Arduino board?</summary><div><p>Yes, through a level-shifter module between the programmer and the board &ndash; the +5V pin can supply its 5 V side. A bare chip can simply be powered from the programmer&rsquo;s +3V3 pin while it is programmed.</p></div></details>
         <details><summary>The chip does not answer. What should I check?</summary><div><p>Check the six ISP wires and the power, use a bit clock of 125 kHz for a new chip (it runs at 1 MHz) and leave &ldquo;Auto slow-down&rdquo; on. A chip whose fuses select a crystal needs that crystal. More in the <a href="manual.html#troubleshooting">troubleshooting guide</a>.</p></div></details>
@@ -426,7 +400,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">AVR-Flash</a>
-        <p style="margin-top:12px">The wireless AVR and ESP programmer: flash, EEPROM, fuses, lock bits, bootloaders and ESP firmware from your PC or phone.</p>
+        <p style="margin-top:12px">The wireless AVR programmer: flash, EEPROM, fuses, lock bits and bootloaders from your PC or phone.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -458,7 +432,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; <span data-year>2026</span> AVR-Flash &middot; App <span data-version="app">1.4.0</span> &middot; firmware <span data-version="firmware">1.2.0</span></span>
+      <span>&copy; <span data-year>2026</span> AVR-Flash &middot; App <span data-version="app">1.3.2</span> &middot; firmware <span data-version="firmware">1.1.0</span></span>
       <span>Includes Optiboot (GPL v2). AVR is a trademark of Microchip Technology Inc.</span>
     </div>
   </div>

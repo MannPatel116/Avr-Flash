@@ -75,10 +75,10 @@
     <div class="container">
       <span class="eyebrow">User manual</span>
       <h1>AVR-Flash user manual</h1>
-      <p>Everything about the programmer and the app: wiring, the first connection, programming, fuses, ESP chips, the stand-alone START button, firmware updates and troubleshooting.</p>
+      <p>Everything about the programmer and the app: wiring, the first connection, programming, fuses, the stand-alone START button, firmware updates and troubleshooting.</p>
       <div class="doc-meta">
-        <span class="tag">App <span data-version="app">1.4.0</span></span>
-        <span class="tag">Firmware <span data-version="firmware">1.2.0</span></span>
+        <span class="tag">App <span data-version="app">1.3.2</span></span>
+        <span class="tag">Firmware <span data-version="firmware">1.1.0</span></span>
         <button class="btn btn-sm no-print" type="button" data-print><svg class="ic"><use href="#i-printer"/></svg>Print / save as PDF</button>
         <a class="btn btn-sm btn-primary no-print" href="index.html#download"><svg class="ic"><use href="#i-download"/></svg>Downloads</a>
       </div>
@@ -86,21 +86,20 @@
   </div>
 
   <div class="container doc-layout">
-    <nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#safety">Safety notes</a></li><li><a href="#programmer">The programmer</a></li><li><a href="#install">Install the app</a></li><li><a href="#connect">First connection</a></li><li><a href="#wiring">Connect a chip</a></li><li><a href="#app">The app</a></li><li><a href="#bootloader">Burn a bootloader</a></li><li><a href="#upload">Upload a program</a></li><li><a href="#fuses">Fuses &amp; lock bits</a></li><li><a href="#standalone">Stand-alone START button</a></li><li><a href="#serial">Serial bootloader mode</a></li><li><a href="#esp">Program ESP chips</a></li><li><a href="#rescue">Rescue a chip</a></li><li><a href="#clock">Bit clock guide</a></li><li><a href="#chips">Supported chips</a></li><li><a href="#firmware">Firmware update</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#specs">Specifications</a></li></ol></nav>
+    <nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#safety">Safety notes</a></li><li><a href="#programmer">The programmer</a></li><li><a href="#install">Install the app</a></li><li><a href="#connect">First connection</a></li><li><a href="#wiring">Connect a chip</a></li><li><a href="#app">The app</a></li><li><a href="#bootloader">Burn a bootloader</a></li><li><a href="#upload">Upload a program</a></li><li><a href="#fuses">Fuses &amp; lock bits</a></li><li><a href="#standalone">Stand-alone START button</a></li><li><a href="#serial">Serial bootloader mode</a></li><li><a href="#rescue">Rescue a chip</a></li><li><a href="#clock">Bit clock guide</a></li><li><a href="#chips">Supported chips</a></li><li><a href="#firmware">Firmware update</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#specs">Specifications</a></li></ol></nav>
     <article class="doc">
-      <details class="toc-mobile"><summary>Contents</summary><nav class="toc" aria-label="Contents"><ol><li><a href="#overview">Overview</a></li><li><a href="#safety">Safety notes</a></li><li><a href="#programmer">The programmer</a></li><li><a href="#install">Install the app</a></li><li><a href="#connect">First connection</a></li><li><a href="#wiring">Connect a chip</a></li><li><a href="#app">The app</a></li><li><a href="#bootloader">Burn a bootloader</a></li><li><a href="#upload">Upload a program</a></li><li><a href="#fuses">Fuses &amp; lock bits</a></li><li><a href="#standalone">Stand-alone START button</a></li><li><a href="#serial">Serial bootloader mode</a></li><li><a href="#esp">Program ESP chips</a></li><li><a href="#rescue">Rescue a chip</a></li><li><a href="#clock">Bit clock guide</a></li><li><a href="#chips">Supported chips</a></li><li><a href="#firmware">Firmware update</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#specs">Specifications</a></li></ol></nav></details>
+      <details class="toc-mobile"><summary>Contents</summary><nav class="toc" aria-label="Contents"><ol><li><a href="#overview">Overview</a></li><li><a href="#safety">Safety notes</a></li><li><a href="#programmer">The programmer</a></li><li><a href="#install">Install the app</a></li><li><a href="#connect">First connection</a></li><li><a href="#wiring">Connect a chip</a></li><li><a href="#app">The app</a></li><li><a href="#bootloader">Burn a bootloader</a></li><li><a href="#upload">Upload a program</a></li><li><a href="#fuses">Fuses &amp; lock bits</a></li><li><a href="#standalone">Stand-alone START button</a></li><li><a href="#serial">Serial bootloader mode</a></li><li><a href="#rescue">Rescue a chip</a></li><li><a href="#clock">Bit clock guide</a></li><li><a href="#chips">Supported chips</a></li><li><a href="#firmware">Firmware update</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#specs">Specifications</a></li></ol></nav></details>
 
 <section id="overview">
 <h2><span class="num">1.</span>Overview</h2>
-<p>AVR-Flash is a wireless in-system programmer (ISP) for AVR microcontrollers that also flashes ESP8266 and ESP32-family chips. It consists of the <b>programmer board</b> and the free <b>AVR-Flash app</b> for Windows and Android. The app connects to the programmer over WiFi and offers everything you know from AVRDUDE / AVRDUDESS:</p>
+<p>AVR-Flash is a wireless in-system programmer (ISP) for AVR microcontrollers. It consists of the <b>programmer board</b> and the free <b>AVR-Flash app</b> for Windows and Android. The app connects to the programmer over WiFi and offers everything you know from AVRDUDE / AVRDUDESS:</p>
 <ul>
   <li>write, verify and read the <b>flash</b> and the <b>EEPROM</b> (.hex, .bin, .eep);</li>
   <li>read and write <b>fuses</b> and <b>lock bits</b>, chip erase, signature and calibration byte;</li>
   <li><b>burn a bootloader</b> in one step, like &ldquo;Burn Bootloader&rdquo; in the Arduino IDE;</li>
   <li>upload sketches through an existing <b>serial bootloader</b> (Optiboot);</li>
   <li>a <b>stand-alone mode</b>: the START button burns the saved settings without phone or PC;</li>
-  <li>a <b>rescue clock</b> for chips that were set to an external clock;</li>
-  <li><b>ESP chips</b>: flash ESP8266, ESP32, -S2, -S3, -C2, -C3, -C5, -C6, -C61, -H2 and -P4 firmware through their ROM bootloader, like esptool.</li>
+  <li>a <b>rescue clock</b> for chips that were set to an external clock.</li>
 </ul>
 <p><b>You need:</b> the AVR-Flash programmer, a USB-C cable with a 5 V USB charger or a PC USB port, a Windows 10/11 PC or an Android phone/tablet (Android 6.0 or newer), the chip to program and six jumper wires (or an ISP cable).</p>
 </section>
@@ -123,18 +122,18 @@
 <p>The programmer has a 10-pin header for the target, a result LED, a START button and a USB-C socket for power. The app shows the same picture under <span class="ui">Settings &rsaquo; Wiring</span>.</p>
 <figure class="pinout-fig" style="max-width:400px"><svg viewBox="0 0 860 1590" role="img" aria-labelledby="pinoutTitle" xmlns="http://www.w3.org/2000/svg"><title id="pinoutTitle">AVR-Flash programmer with its 10-pin header: +5V, GND, +3V3, RTS, CLK, MISO, MOSI, TX, RX, XTAL</title><image href="assets/img/board.webp" x="0" y="0" width="860" height="1412"/><g font-size="28" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central" letter-spacing="1"><rect x="207.2" y="1420" width="42" height="160" rx="21" fill="#e5484d"/><text x="228.2" y="1500" transform="rotate(-90 228.2 1500)">+5V</text><rect x="259.9" y="1420" width="42" height="160" rx="21" fill="#5b6474"/><text x="280.9" y="1500" transform="rotate(-90 280.9 1500)">GND</text><rect x="312.5" y="1420" width="42" height="160" rx="21" fill="#ee8a00"/><text x="333.5" y="1500" transform="rotate(-90 333.5 1500)">+3V3</text><rect x="365.2" y="1420" width="42" height="160" rx="21" fill="#9b59f6"/><text x="386.2" y="1500" transform="rotate(-90 386.2 1500)">RTS</text><rect x="417.9" y="1420" width="42" height="160" rx="21" fill="#2f7ff5"/><text x="438.9" y="1500" transform="rotate(-90 438.9 1500)">CLK</text><rect x="470.6" y="1420" width="42" height="160" rx="21" fill="#12a594"/><text x="491.6" y="1500" transform="rotate(-90 491.6 1500)">MISO</text><rect x="523.3" y="1420" width="42" height="160" rx="21" fill="#5aae16"/><text x="544.3" y="1500" transform="rotate(-90 544.3 1500)">MOSI</text><rect x="576.0" y="1420" width="42" height="160" rx="21" fill="#d49b00"/><text x="597.0" y="1500" transform="rotate(-90 597.0 1500)">TX</text><rect x="628.6" y="1420" width="42" height="160" rx="21" fill="#e0457b"/><text x="649.6" y="1500" transform="rotate(-90 649.6 1500)">RX</text><rect x="681.3" y="1420" width="42" height="160" rx="21" fill="#0ea5c6"/><text x="702.3" y="1500" transform="rotate(-90 702.3 1500)">XTAL</text></g></svg></figure>
 <div class="table-wrap"><table class="pin-table">
-  <thead><tr><th>Pin</th><th>Function</th><th>Connect to the AVR</th><th>Connect to an ESP</th></tr></thead>
+  <thead><tr><th>Pin</th><th>Function</th><th>Connect to the AVR</th></tr></thead>
   <tbody>
-    <tr><td><span class="hp" style="background:#e5484d">+5V</span></td><td>5 V from USB</td><td>Only to supply a 5 V chip behind a level shifter</td><td>5V / VIN of a dev board</td></tr>
-    <tr><td><span class="hp" style="background:#5b6474">GND</span></td><td>Ground</td><td>GND</td><td>GND</td></tr>
-    <tr><td><span class="hp" style="background:#ee8a00">+3V3</span></td><td>3.3 V supply for the chip</td><td>VCC and AVCC</td><td>3V3 of a bare module</td></tr>
-    <tr><td><span class="hp" style="background:#9b59f6">RTS</span></td><td>Reset of the chip</td><td>RESET</td><td>EN (CHIP_PU / RST)</td></tr>
-    <tr><td><span class="hp" style="background:#2f7ff5">CLK</span></td><td>ISP clock</td><td>SCK</td><td>BOOT (GPIO0, GPIO9 &hellip;)</td></tr>
-    <tr><td><span class="hp" style="background:#12a594">MISO</span></td><td>ISP data from the chip</td><td>MISO</td><td class="na">&ndash;</td></tr>
-    <tr><td><span class="hp" style="background:#5aae16">MOSI</span></td><td>ISP data to the chip</td><td>MOSI</td><td class="na">&ndash;</td></tr>
-    <tr><td><span class="hp" style="background:#d49b00">TX</span></td><td>Serial data to the chip (bootloader mode)</td><td>RXD</td><td>RXD0</td></tr>
-    <tr><td><span class="hp" style="background:#e0457b">RX</span></td><td>Serial data from the chip (bootloader mode)</td><td>TXD</td><td>TXD0</td></tr>
-    <tr><td><span class="hp" style="background:#0ea5c6">XTAL</span></td><td>Rescue clock (only for a chip set to an external clock)</td><td>XTAL1 &ndash; only while rescuing</td><td class="na">&ndash;</td></tr>
+    <tr><td><span class="hp" style="background:#e5484d">+5V</span></td><td>5 V from USB</td><td>Only to supply a 5 V chip behind a level shifter</td></tr>
+    <tr><td><span class="hp" style="background:#5b6474">GND</span></td><td>Ground</td><td>GND</td></tr>
+    <tr><td><span class="hp" style="background:#ee8a00">+3V3</span></td><td>3.3 V supply for the chip</td><td>VCC and AVCC</td></tr>
+    <tr><td><span class="hp" style="background:#9b59f6">RTS</span></td><td>Reset of the chip</td><td>RESET</td></tr>
+    <tr><td><span class="hp" style="background:#2f7ff5">CLK</span></td><td>ISP clock</td><td>SCK</td></tr>
+    <tr><td><span class="hp" style="background:#12a594">MISO</span></td><td>ISP data from the chip</td><td>MISO</td></tr>
+    <tr><td><span class="hp" style="background:#5aae16">MOSI</span></td><td>ISP data to the chip</td><td>MOSI</td></tr>
+    <tr><td><span class="hp" style="background:#d49b00">TX</span></td><td>Serial data to the chip (bootloader mode)</td><td>RXD</td></tr>
+    <tr><td><span class="hp" style="background:#e0457b">RX</span></td><td>Serial data from the chip (bootloader mode)</td><td>TXD</td></tr>
+    <tr><td><span class="hp" style="background:#0ea5c6">XTAL</span></td><td>Rescue clock (only for a chip set to an external clock)</td><td>XTAL1 &ndash; only while rescuing</td></tr>
   </tbody>
 </table></div>
 
@@ -155,7 +154,7 @@
 
 <h3>Buttons</h3>
 <ul>
-  <li><b>START</b> (next to the USB socket) runs the saved job &ndash; a bootloader burn or an ESP write &ndash; see <a href="#standalone">Stand-alone START button</a>.</li>
+  <li><b>START</b> (next to the USB socket) burns the saved bootloader settings &ndash; see <a href="#standalone">Stand-alone START button</a>.</li>
   <li>The other button next to the USB socket restarts the programmer.</li>
   <li>Do not hold START while you plug in the power: the programmer would start in its firmware-update mode. Unplug and plug in again to leave it.</li>
 </ul>
@@ -253,13 +252,6 @@
 <p>Fuse values, presets and the bit editor &ndash; see <a href="#fuses">Fuses &amp; lock bits</a>.</p>
 <h3>Bootloader</h3>
 <p>The <b>Burn bootloader</b> card and the <b>START button</b> card &ndash; see <a href="#bootloader">Burn a bootloader</a> and <a href="#standalone">Stand-alone START button</a>.</p>
-<h3>ESP</h3>
-<p>Programs ESP8266 and ESP32-family chips &ndash; see <a href="#esp">Program ESP chips</a>.</p>
-<ul>
-  <li><b>ESP target:</b> <span class="ui">Detect</span> shows the chip and its revision, the MAC address and the flash size. <span class="ui">Erase flash</span> erases the whole flash, <span class="ui">Reset</span> restarts the ESP&rsquo;s firmware.</li>
-  <li><b>Write flash:</b> up to 8 <code>.bin</code> files with their flash addresses, layouts for the usual Arduino / ESP-IDF builds, <span class="ui">Write</span>, <span class="ui">Verify</span> and <span class="ui">Save for START</span>.</li>
-  <li><b>Connection:</b> chip (<i>Auto-detect</i> or fixed), baud rate, <span class="ui">Auto reset</span>, <span class="ui">Verify</span>, <span class="ui">Run after</span>, <span class="ui">Erase all first</span>, <span class="ui">Force</span>, and the wiring of the selected chip.</li>
-</ul>
 <h3>Settings</h3>
 <ul>
   <li><b>WiFi network:</b> join your router, or <span class="ui">Forget network</span> to go back to the programmer&rsquo;s own WiFi.</li>
@@ -333,8 +325,7 @@
   <li>The LED stays on until the next press. The app shows the same result and an OK / failed counter since power-up.</li>
   <li><span class="ui">Run saved</span> in the app does exactly what the button does.</li>
   <li>The button works without any network or app connection.</li>
-  <li>The LED also shows the result of jobs started from the app; the counter counts bootloader burns and ESP writes.</li>
-  <li><b>ESP chips:</b> set up the <span class="ui">ESP</span> page (files, chip, options) and press <span class="ui">Save for START</span> there &ndash; the button then writes the ESP instead of burning an AVR bootloader. Saving on either page replaces the other job.</li>
+  <li>The LED also shows the result of jobs started from the app; the counter only counts bootloader burns.</li>
   <li><b>Tip:</b> save a <code>*.with_bootloader.hex</code> to burn the bootloader <i>and</i> a program with one press.</li>
 </ul>
 </section>
@@ -354,64 +345,8 @@
 </ul>
 </section>
 
-<section id="esp">
-<h2><span class="num">13.</span>Program ESP chips</h2>
-<p>AVR-Flash also flashes Espressif chips through the serial bootloader in their ROM &ndash; the same way as esptool. Nothing has to be installed on the ESP first, and the chip is detected automatically.</p>
-<figure><img src="assets/img/app-pc-esp.webp" width="1440" height="900" alt="The ESP page after writing an ESP32-C3 build: chip, MAC, flash size, the four files and the console" loading="lazy"><figcaption>The ESP page: an ESP32-C3 detected and written with bootloader, partitions, boot_app0 and application.</figcaption></figure>
-<div class="table-wrap"><table>
-  <thead><tr><th>Chips</th><th>Bootloader address</th><th>BOOT pin</th></tr></thead>
-  <tbody>
-    <tr><td>ESP8266EX, ESP8285</td><td>one image at 0x0</td><td>GPIO0</td></tr>
-    <tr><td>ESP32, ESP32-S2</td><td>0x1000</td><td>GPIO0</td></tr>
-    <tr><td>ESP32-S3</td><td>0x0</td><td>GPIO0</td></tr>
-    <tr><td>ESP32-C2 (ESP8684), ESP32-C3, ESP32-C6, ESP32-C61, ESP32-H2</td><td>0x0</td><td>GPIO9</td></tr>
-    <tr><td>ESP32-C5</td><td>0x2000</td><td>GPIO28</td></tr>
-    <tr><td>ESP32-P4</td><td>0x2000</td><td>GPIO35</td></tr>
-  </tbody>
-</table></div>
-<h3>Wiring</h3>
-<div class="table-wrap"><table class="stack-sm">
-  <thead><tr><th>Programmer pin</th><th>ESP pin</th><th>Note</th></tr></thead>
-  <tbody>
-    <tr><td><span class="hp" style="background:#d49b00">TX</span></td><td>RXD0</td><td>ESP8266 / ESP32: GPIO3 &middot; S2 / S3: GPIO44 &middot; C2: GPIO19 &middot; C3: GPIO20 &middot; C5: GPIO12 &middot; C6: GPIO17 &middot; C61: GPIO10 &middot; H2: GPIO23 &middot; P4: GPIO38</td></tr>
-    <tr><td><span class="hp" style="background:#e0457b">RX</span></td><td>TXD0</td><td>ESP8266 / ESP32: GPIO1 &middot; S2 / S3: GPIO43 &middot; C2: GPIO20 &middot; C3: GPIO21 &middot; C5: GPIO11 &middot; C6: GPIO16 &middot; C61: GPIO11 &middot; H2: GPIO24 &middot; P4: GPIO37</td></tr>
-    <tr><td><span class="hp" style="background:#9b59f6">RTS</span></td><td>EN (CHIP_PU / RST)</td><td>resets the ESP</td></tr>
-    <tr><td><span class="hp" style="background:#2f7ff5">CLK</span></td><td>BOOT</td><td>held low at reset for the download mode (see the table above)</td></tr>
-    <tr><td><span class="hp" style="background:#5b6474">GND</span></td><td>GND</td><td>always</td></tr>
-    <tr><td><span class="hp" style="background:#e5484d">+5V</span> / <span class="hp" style="background:#ee8a00">+3V3</span></td><td>5V / VIN, or 3V3</td><td>dev board: +5V to its 5V pin; bare module: +3V3 to 3V3</td></tr>
-  </tbody>
-</table></div>
-<ul>
-  <li><b>Dev board</b> (NodeMCU, DevKitC, Super Mini &hellip;): use the pins marked TX, RX, EN / RST and BOOT / IO0 / IO9, and <b>unplug its own USB cable</b> &ndash; its USB chip would also drive RXD0.</li>
-  <li><b>Bare module:</b> a 10 k&Omega; pull-up and 1 &micro;F on EN, 10 &micro;F + 100 nF on 3V3, and the other strapping pins at reset: ESP8266 GPIO2 high and GPIO15 low &middot; ESP32 GPIO2 low or open &middot; S2 / S3 GPIO46 low or open &middot; C2 / C3 / C6 / C61 / H2 GPIO8 high &middot; C5 GPIO27 high &middot; P4 GPIO36 high.</li>
-  <li>Signals are 3.3 V on both sides &ndash; no level shifter. A running ESP with WiFi can draw 500 mA peaks: power a bare module from a strong 3.3 V supply once it runs its firmware.</li>
-  <li><b>Without RTS / CLK:</b> hold BOOT, tap RESET, release BOOT, then switch <span class="ui">Auto reset</span> off on the ESP page.</li>
-</ul>
-<h3>Write a firmware</h3>
-<ol class="steps-list">
-  <li><b>Make the .bin files.</b> Arduino IDE: <span class="ui">Sketch &rsaquo; Export Compiled Binary</span> puts them into the sketch&rsquo;s <code>build</code> folder &ndash; <code>sketch.ino.bin</code> (the application), <code>sketch.ino.bootloader.bin</code>, <code>sketch.ino.partitions.bin</code>, and with ESP32 core 3.x <code>sketch.ino.merged.bin</code> (everything in one file). <code>boot_app0.bin</code> is in the ESP32 core (<code>tools/partitions</code>). ESP-IDF: <code>idf.py build</code> or <code>esptool merge_bin</code>.</li>
-  <li><b>Upload them</b> on the <span class="ui">Files</span> page (or tap a file &rsaquo; <i>Use for ESP</i>).</li>
-  <li><span class="ui">ESP &rsaquo; Detect</span> shows chip, MAC and flash size.</li>
-  <li><b>Layout:</b> <i>Application</i> &ndash; <code>sketch.ino.bin</code> at 0x10000 (ESP8266: 0x0), keeps bootloader and partitions; <i>Complete image at 0x0</i> &ndash; one merged <code>.bin</code>; <i>Bootloader + partitions + boot_app0 + application</i> &ndash; for a new or erased chip, the bootloader address follows the chip; <i>Custom</i> &ndash; any files and addresses (multiples of 0x1000), up to 8.</li>
-  <li><span class="ui">Write</span>. The files are written in 4 KB sectors &ndash; blank sectors are only erased &ndash; then compared by their MD5, and the ESP restarts into the new firmware.</li>
-</ol>
-<div class="table-wrap"><table class="stack-sm">
-  <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
-  <tbody>
-    <tr><td><b>Chip</b></td><td><i>Auto-detect</i>, or a fixed chip: a different chip is refused</td></tr>
-    <tr><td><b>Baud rate</b></td><td>Speed after the connection at 115200. The ESP8266 programmer stays at 115200 (about 10 KB/s &ndash; a 1 MB firmware takes about 2 minutes); ESP32-based programmers go up to 921600</td></tr>
-    <tr><td><b>Auto reset</b></td><td>RTS / CLK put the ESP into its download mode &ndash; off: by hand, see above</td></tr>
-    <tr><td><b>Verify</b></td><td>MD5 of every file after writing (the ESP8266 ROM has no MD5 command &ndash; there every block is checked by its checksum)</td></tr>
-    <tr><td><b>Run after</b></td><td>Restart the ESP when the job is done</td></tr>
-    <tr><td><b>Erase all first</b></td><td>Erase the whole flash before writing &ndash; also Wi-Fi settings, NVS and file system</td></tr>
-    <tr><td><b>Force</b></td><td>Write images built for another chip, or a bootloader at the wrong address (otherwise refused, like esptool)</td></tr>
-  </tbody>
-</table></div>
-<div class="callout info"><svg class="ic"><use href="#i-info"/></svg><div><p>Plain images only: on a chip with flash encryption the console warns that the written firmware will not start, and with secure boot only signed images start. The ESP flash cannot be read back to a file.</p></div></div>
-</section>
-
 <section id="rescue">
-<h2><span class="num">14.</span>Rescue a chip</h2>
+<h2><span class="num">13.</span>Rescue a chip</h2>
 <p><b>The chip was set to an external clock or a crystal that is missing:</b></p>
 <ol class="steps-list">
   <li>Connect the programmer&rsquo;s <b>XTAL</b> pin to the chip&rsquo;s <b>XTAL1</b> pin.</li>
@@ -423,7 +358,7 @@
 </section>
 
 <section id="clock">
-<h2><span class="num">15.</span>Bit clock guide</h2>
+<h2><span class="num">14.</span>Bit clock guide</h2>
 <p>The ISP bit clock must be lower than &frac14; of the chip&rsquo;s clock. With <span class="ui">Auto slow-down</span> the programmer retries at &frac14;, 1/16 &hellip; of the selected clock if the chip does not answer.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Chip clock</th><th>Bit clock</th><th>Typical case</th></tr></thead>
@@ -438,18 +373,17 @@
 </section>
 
 <section id="chips">
-<h2><span class="num">16.</span>Supported chips</h2>
+<h2><span class="num">15.</span>Supported chips</h2>
 <p>AVR-Flash programs 80 AVR chips: ATmega (8, 16, 32, 48 &hellip; 2561, the LCD and the USB types), ATtiny (13A, 24/44/84, 25/45/85, 26, 43U, 48/88, 87/167, 261A/461A/861A, 441/841, 828, 1634, 2313A/4313) and AT90USB / AT90CAN. The complete list is on the <a href="index.html#chips">product page</a>.</p>
 <ul>
   <li>Chips are detected by their signature; with <i>Auto-detect</i> you never select them by hand.</li>
   <li>A chip that is selected by hand but reports another signature is refused unless <span class="ui">Force -F</span> is on.</li>
   <li>Not supported: TPI chips (ATtiny4/5/9/10/20/40) and UPDI chips (ATtiny 0/1/2-series, ATmega4809, AVR DA/DB).</li>
 </ul>
-<p><b>ESP chips:</b> ESP8266EX, ESP8285, ESP32, ESP32-S2, ESP32-S3, ESP32-C2 (ESP8684), ESP32-C3, ESP32-C5, ESP32-C6, ESP32-C61, ESP32-H2 and ESP32-P4 &ndash; see <a href="#esp">Program ESP chips</a>.</p>
 </section>
 
 <section id="firmware">
-<h2><span class="num">17.</span>Firmware update</h2>
+<h2><span class="num">16.</span>Firmware update</h2>
 <p>The programmer comes with the firmware installed. If you get a firmware update file (<code>.bin</code>) for it, install it like this. Your files, WiFi and START button settings are kept.</p>
 <h3>With the Flash Download Tool or esptool</h3>
 <ol class="steps-list">
@@ -473,7 +407,7 @@
 </section>
 
 <section id="troubleshooting">
-<h2><span class="num">18.</span>Troubleshooting</h2>
+<h2><span class="num">17.</span>Troubleshooting</h2>
 <div class="table-wrap"><table class="stack-sm">
   <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
   <tbody>
@@ -487,24 +421,18 @@
     <tr><td><b>The program runs 8&times; or 16&times; too slowly</b></td><td>The chip still runs on its internal 1 MHz clock (CKDIV8). Write the fuses for your board (preset) and fit the crystal they select.</td></tr>
     <tr><td><b>The chip does not start after burning the Arduino bootloader</b></td><td>The Uno fuses select a 16 MHz crystal: fit it with two 22 pF capacitors.</td></tr>
     <tr><td><b>Serial upload fails</b></td><td>Check the baud rate (115200 or 57600), TX &rarr; RXD and RX &rarr; TXD, and that RTS is wired to RESET. Unplug the USB cable of an Arduino Uno.</td></tr>
-    <tr><td><b>ESP: &ldquo;No answer from the ESP&rsquo;s ROM bootloader&rdquo;</b></td><td>Check TX &rarr; RXD0, RX &rarr; TXD0, GND and the power of the ESP; for Auto reset also RTS &rarr; EN and CLK &rarr; BOOT. Unplug the USB cable of a dev board. Or enter the download mode by hand (hold BOOT, tap RESET) and switch Auto reset off.</td></tr>
-    <tr><td><b>ESP: &ldquo;&hellip; is an image for the ESP32-S3, not for the ESP32&rdquo;</b></td><td>The file was built for another chip &ndash; select the right board in the Arduino IDE and export again.</td></tr>
-    <tr><td><b>ESP: &ldquo;&hellip; starts its bootloader from 0x&hellip;&rdquo;</b></td><td>The bootloader goes to 0x1000 on the ESP32 / S2, 0x2000 on the C5 / P4 and 0x0 on the others &ndash; use the layout <i>Bootloader + partitions + &hellip;</i> after <span class="ui">Detect</span>.</td></tr>
-    <tr><td><b>ESP: verification failed or the connection breaks</b></td><td>Choose a lower baud rate, use short wires and a stable supply.</td></tr>
-    <tr><td><b>ESP: the new firmware does not start</b></td><td>Write the complete layout (bootloader, partitions, boot_app0, application) or a merged image at 0x0; check the flash size the firmware was built for.</td></tr>
     <tr><td><b>Windows SmartScreen / Android Play Protect warning</b></td><td>See <a href="#install">Install the app</a>. Compare the file with the SHA-256 checksum on the download page.</td></tr>
   </tbody>
 </table></div>
 </section>
 
 <section id="specs">
-<h2><span class="num">19.</span>Specifications</h2>
+<h2><span class="num">18.</span>Specifications</h2>
 <div class="table-wrap"><table class="spec-table">
   <tbody>
     <tr><td>Programming interface</td><td>ISP (SPI), bit clock 1 kHz &ndash; 2 MHz with automatic slow-down</td></tr>
     <tr><td>Serial bootloader mode</td><td>STK500v1 (Optiboot, ATmegaBOOT), 19&nbsp;200 &ndash; 115&nbsp;200 baud</td></tr>
-    <tr><td>Supported chips</td><td>80 AVR microcontrollers (ATmega, ATtiny, AT90USB, AT90CAN); ESP8266 / ESP8285 and the ESP32 family (ESP32, -S2, -S3, -C2, -C3, -C5, -C6, -C61, -H2, -P4)</td></tr>
-    <tr><td>ESP programming</td><td>ROM serial bootloader: detect, write up to 8 .bin files, MD5 verify, erase; 115&nbsp;200 baud (ESP8266 programmer), up to 921&nbsp;600 baud (ESP32 programmers)</td></tr>
+    <tr><td>Supported chips</td><td>80 AVR microcontrollers (ATmega, ATtiny, AT90USB, AT90CAN)</td></tr>
     <tr><td>File formats</td><td>Intel HEX (.hex, .eep), binary (.bin)</td></tr>
     <tr><td>File library</td><td>2 MB on the programmer</td></tr>
     <tr><td>Rescue clock</td><td>1, 2, 4 or 8 MHz</td></tr>
@@ -527,7 +455,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">AVR-Flash</a>
-        <p style="margin-top:12px">The wireless AVR and ESP programmer: flash, EEPROM, fuses, lock bits, bootloaders and ESP firmware from your PC or phone.</p>
+        <p style="margin-top:12px">The wireless AVR programmer: flash, EEPROM, fuses, lock bits and bootloaders from your PC or phone.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -559,7 +487,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; <span data-year>2026</span> AVR-Flash &middot; App <span data-version="app">1.4.0</span> &middot; firmware <span data-version="firmware">1.2.0</span></span>
+      <span>&copy; <span data-year>2026</span> AVR-Flash &middot; App <span data-version="app">1.3.2</span> &middot; firmware <span data-version="firmware">1.1.0</span></span>
       <span>Includes Optiboot (GPL v2). AVR is a trademark of Microchip Technology Inc.</span>
     </div>
   </div>
